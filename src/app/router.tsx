@@ -1,0 +1,20 @@
+import { AuthLayout } from "@/app/layouts/AuthLayout"
+import { createBrowserRouter, Navigate } from "react-router"
+
+const LoginPage = () => <div>Login page</div>
+export const router = createBrowserRouter([
+  {
+    path: "/auth",
+    Component: AuthLayout,
+    children: [
+      {
+        path: "login",
+        Component: LoginPage,
+      },
+      {
+        path: "*",
+        element: <Navigate to="/auth/login" />,
+      },
+    ],
+  },
+])
