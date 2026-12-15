@@ -1,4 +1,3 @@
-````
 # LiveChat
 
 Aplicación de **mensajería instantánea** estilo WhatsApp: los usuarios pueden
@@ -70,7 +69,7 @@ LiveChat reúne tres tipos de conversación en una sola lista:
 ```bash
 npm install
 npm run dev
-````
+```
 
 La aplicación de desarrollo queda disponible en
 <http://localhost:5173> por defecto.
