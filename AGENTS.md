@@ -66,3 +66,9 @@ npm run lint       # eslint .
 - La identidad de cada usuario en la app sale del token verificado en el
   backend, nunca de un `userId` enviado por el cliente; Clerk y la BD
   propia del backend se enlazan por el ID de usuario de Clerk.
+
+## Spec workflow
+
+- User-invoked skills live in `.agents/skills/spec` and `.agents/skills/spec-impl`; they are hidden from the model and must be invoked explicitly.
+- Specs belong in `specs/NN-slug.md` (currently `01-feed-home.md`). `spec-impl` only proceeds when the spec status means Approved and creates a `spec-NN-slug` branch.
+- Acceptance criteria are verified by the project agent `.opencode/agents/spec-verify.md` (primary mode, vision model). It runs build/lint, checks the code against Context7 docs, captures Playwright screenshots in `.playwright-mcp/`, and only ticks checkboxes it could prove in that session. It never edits app code.
