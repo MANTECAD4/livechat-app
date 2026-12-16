@@ -1,6 +1,6 @@
 # SPEC 03 — Guard de rutas con Clerk
 
-> **Status:** Draft
+> **Status:** Approved
 > **Depends on:** SPEC 01, SPEC 02
 > **Date:** 2026-12-16
 > **Objective:** Proteger con guards de layout route las rutas que requieren sesión y bloquear `/auth/*` para usuarios ya autenticados, devolviendo al usuario a la ruta original tras iniciar sesión.
@@ -48,20 +48,20 @@ type AuthRedirectQuery = {
 
 Estados de cada guard:
 
-| Condición de sesión   | `RequireAuth` (rutas protegidas, hoy `/`)                                | `RedirectIfAuthenticated` (rama `/auth/*`)                                |
-| --------------------- | ------------------------------------------------------------------------ | ------------------------------------------------------------------------- |
-| `isLoaded === false`  | `<SessionLoading />`                                                     | `<SessionLoading />`                                                      |
-| `isSignedIn === false`| `<Navigate replace />` a `/auth/sign-in?redirect_url=<ruta actual>`      | `<Outlet />` (muestra `AuthLayout` y la página de auth)                   |
-| `isSignedIn === true` | `<Outlet />` (muestra la página protegida)                               | `<Navigate replace />` a `redirect_url` interno válido, o `/` si no vale  |
+| Condición de sesión    | `RequireAuth` (rutas protegidas, hoy `/`)                           | `RedirectIfAuthenticated` (rama `/auth/*`)                               |
+| ---------------------- | ------------------------------------------------------------------- | ------------------------------------------------------------------------ |
+| `isLoaded === false`   | `<SessionLoading />`                                                | `<SessionLoading />`                                                     |
+| `isSignedIn === false` | `<Navigate replace />` a `/auth/sign-in?redirect_url=<ruta actual>` | `<Outlet />` (muestra `AuthLayout` y la página de auth)                  |
+| `isSignedIn === true`  | `<Outlet />` (muestra la página protegida)                          | `<Navigate replace />` a `redirect_url` interno válido, o `/` si no vale |
 
 Rutas resultantes:
 
-| URL solicitada                   | Sin sesión                             | Con sesión                                    |
-| -------------------------------- | -------------------------------------- | --------------------------------------------- |
-| `/`                              | redirige a `/auth/sign-in?redirect_url=%2F` | `HomePage`                               |
-| `/auth/sign-in/*`                | `SignInPage`                           | `redirect_url` válido o `/`                   |
-| `/auth/sign-up/*`                | `SignUpPage`                           | `redirect_url` válido o `/`                   |
-| `/auth/*` (resto, `/auth/login`) | redirige a `/auth/sign-in`             | `redirect_url` válido o `/`                   |
+| URL solicitada                   | Sin sesión                                  | Con sesión                  |
+| -------------------------------- | ------------------------------------------- | --------------------------- |
+| `/`                              | redirige a `/auth/sign-in?redirect_url=%2F` | `HomePage`                  |
+| `/auth/sign-in/*`                | `SignInPage`                                | `redirect_url` válido o `/` |
+| `/auth/sign-up/*`                | `SignUpPage`                                | `redirect_url` válido o `/` |
+| `/auth/*` (resto, `/auth/login`) | redirige a `/auth/sign-in`                  | `redirect_url` válido o `/` |
 
 ## Implementation plan
 
@@ -110,13 +110,13 @@ Rutas resultantes:
 
 ## Risks
 
-| Risk                                                                             | Mitigation                                                                                                                                    |
-| -------------------------------------------------------------------------------- | --------------------------------------------------------------------------------------------------------------------------------------------- |
-| El redirect propio de Clerk tras login/sign-up compite con el guard al activarse la sesión | Ambos resuelven al mismo `redirect_url` validado; el guard solo cae a `/` si falta o es inválido.                                   |
-| `redirect_url` manipulado para redirigir a un dominio externo                    | Clerk descarta orígenes no permitidos y `RedirectIfAuthenticated` valida `origin` con `new URL` antes de navegar; fallback `/`.               |
-| Parpadeo de `HomePage` o del formulario de login antes de conocer la sesión      | Ambos guards renderizan `SessionLoading` mientras `isLoaded === false` y nunca montan el `<Outlet />` antes de tiempo.                        |
-| Pérdida de `redirect_url` al saltar entre sign-in y sign-up                      | Clerk preserva `redirect_url` al construir las URLs de sign-in/sign-up (`getPreservedSearchParams` de `RedirectUrls`); se comprueba en los criterios de aceptación. |
-| `redirect_url` apunta a otra ruta `/auth/*`                                      | El guard de auth vuelve a evaluar el destino y converge a `/`; no hay ciclo porque `Navigate` no añade `redirect_url` de vuelta.              |
+| Risk                                                                                       | Mitigation                                                                                                                                                          |
+| ------------------------------------------------------------------------------------------ | ------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| El redirect propio de Clerk tras login/sign-up compite con el guard al activarse la sesión | Ambos resuelven al mismo `redirect_url` validado; el guard solo cae a `/` si falta o es inválido.                                                                   |
+| `redirect_url` manipulado para redirigir a un dominio externo                              | Clerk descarta orígenes no permitidos y `RedirectIfAuthenticated` valida `origin` con `new URL` antes de navegar; fallback `/`.                                     |
+| Parpadeo de `HomePage` o del formulario de login antes de conocer la sesión                | Ambos guards renderizan `SessionLoading` mientras `isLoaded === false` y nunca montan el `<Outlet />` antes de tiempo.                                              |
+| Pérdida de `redirect_url` al saltar entre sign-in y sign-up                                | Clerk preserva `redirect_url` al construir las URLs de sign-in/sign-up (`getPreservedSearchParams` de `RedirectUrls`); se comprueba en los criterios de aceptación. |
+| `redirect_url` apunta a otra ruta `/auth/*`                                                | El guard de auth vuelve a evaluar el destino y converge a `/`; no hay ciclo porque `Navigate` no añade `redirect_url` de vuelta.                                    |
 
 ## What is **not** in this spec
 
