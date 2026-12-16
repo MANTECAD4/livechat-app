@@ -1,3 +1,4 @@
+import { RedirectIfAuthenticated } from "@/app/guards/redirect-if-authenticated"
 import { RequireAuth } from "@/app/guards/require-auth"
 import { AuthLayout } from "@/app/layouts/auth-layout"
 import { HomePage } from "@/features/auth/components/home-page"
@@ -16,20 +17,25 @@ export const router = createBrowserRouter([
     ],
   },
   {
-    path: "/auth",
-    Component: AuthLayout,
+    Component: RedirectIfAuthenticated,
     children: [
       {
-        path: "sign-in/*",
-        Component: SignInPage,
-      },
-      {
-        path: "sign-up/*",
-        Component: SignUpPage,
-      },
-      {
-        path: "*",
-        element: <Navigate to="/auth/sign-in" />,
+        path: "/auth",
+        Component: AuthLayout,
+        children: [
+          {
+            path: "sign-in/*",
+            Component: SignInPage,
+          },
+          {
+            path: "sign-up/*",
+            Component: SignUpPage,
+          },
+          {
+            path: "*",
+            element: <Navigate to="/auth/sign-in" />,
+          },
+        ],
       },
     ],
   },
