@@ -1,4 +1,4 @@
-import { AuthLayout } from "@/app/layouts/AuthLayout"
+import { AuthLayout } from "@/app/providers/clerk-provider"
 import { createBrowserRouter, Navigate } from "react-router"
 
 const LoginPage = () => <div>Login page</div>
