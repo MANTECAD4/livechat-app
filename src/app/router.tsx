@@ -1,3 +1,4 @@
+import { RequireAuth } from "@/app/guards/require-auth"
 import { AuthLayout } from "@/app/layouts/auth-layout"
 import { HomePage } from "@/features/auth/components/home-page"
 import { SignInPage } from "@/features/auth/components/sign-in-page"
@@ -6,8 +7,13 @@ import { createBrowserRouter, Navigate } from "react-router"
 
 export const router = createBrowserRouter([
   {
-    index: true,
-    Component: HomePage,
+    Component: RequireAuth,
+    children: [
+      {
+        index: true,
+        Component: HomePage,
+      },
+    ],
   },
   {
     path: "/auth",
