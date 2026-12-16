@@ -13,7 +13,7 @@ export const AuthLayout = () => {
       appearance={{ theme: shadcn, cssLayerName: "clerk" }}
       routerPush={(to) => navigate(to)}
       routerReplace={(to) => navigate(to, { replace: true })}
-      signInUrl="/auth/login"
+      signInUrl="/auth/sign-in"
       signUpUrl="/auth/sign-up"
       signInFallbackRedirectUrl="/"
       signUpFallbackRedirectUrl="/"
