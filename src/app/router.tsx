@@ -1,9 +1,9 @@
-import { AuthLayout } from "@/app/providers/clerk-provider"
+import { AuthLayout } from "@/app/layouts/auth-layout"
+import { HomePage } from "@/features/auth/components/home-page"
+import { SignInPage } from "@/features/auth/components/sign-in-page"
 import { SignUpPage } from "@/features/auth/components/sign-up-page"
 import { createBrowserRouter, Navigate } from "react-router"
 
-const HomePage = () => <div>Home</div>
-const LoginPage = () => <div>Login page</div>
 export const router = createBrowserRouter([
   {
     index: true,
@@ -14,8 +14,8 @@ export const router = createBrowserRouter([
     Component: AuthLayout,
     children: [
       {
-        path: "login",
-        Component: LoginPage,
+        path: "sign-in/*",
+        Component: SignInPage,
       },
       {
         path: "sign-up/*",
@@ -23,7 +23,7 @@ export const router = createBrowserRouter([
       },
       {
         path: "*",
-        element: <Navigate to="/auth/login" />,
+        element: <Navigate to="/auth/sign-in" />,
       },
     ],
   },
