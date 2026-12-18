@@ -1,6 +1,6 @@
 # SPEC 04 — Cliente API autenticado, perfil y gate de onboarding
 
-> **Status:** Draft
+> **Status:** Approved
 > **Depends on:** SPEC 03
 > **Date:** 2026-12-17
 > **Objective:** Crear el cliente HTTP autenticado con Clerk, consultar `GET /api/users/me` y añadir los gates que redirigen a `/onboarding` sin perfil o a `/` si ya existe.
@@ -72,19 +72,19 @@ Contrato de error del cliente:
 Estados de los gates:
 
 | Estado de `useMeQuery()` | `RequireProfile` (rutas de la app, hoy `/`) | `RedirectIfProfileExists` (ruta `/onboarding`) |
-| --- | --- | --- |
-| `isPending` | `<SessionLoading />` | `<SessionLoading />` |
-| `isError` | `<ProfileLoadError onRetry={refetch} />` | `<ProfileLoadError onRetry={refetch} />` |
-| `data === null` | `<Navigate replace to="/onboarding" />` | `<Outlet />` (`OnboardingPage` placeholder) |
-| `data` es `Profile` | `<Outlet />` (`HomePage`) | `<Navigate replace to="/" />` |
+| ------------------------ | ------------------------------------------- | ---------------------------------------------- |
+| `isPending`              | `<SessionLoading />`                        | `<SessionLoading />`                           |
+| `isError`                | `<ProfileLoadError onRetry={refetch} />`    | `<ProfileLoadError onRetry={refetch} />`       |
+| `data === null`          | `<Navigate replace to="/onboarding" />`     | `<Outlet />` (`OnboardingPage` placeholder)    |
+| `data` es `Profile`      | `<Outlet />` (`HomePage`)                   | `<Navigate replace to="/" />`                  |
 
 Rutas resultantes:
 
-| URL solicitada | Sin sesión | Con sesión y `GET /api/users/me` → `null` | Con sesión y `GET /api/users/me` → `Profile` |
-| --- | --- | --- | --- |
-| `/` | redirige a `/auth/sign-in?redirect_url=%2F` | redirige a `/onboarding` | `HomePage` |
-| `/onboarding` | redirige a `/auth/sign-in?redirect_url=%2Fonboarding` | `OnboardingPage` (placeholder) | redirige a `/` |
-| `/auth/sign-in/*`, `/auth/sign-up/*` | formulario de Clerk | redirige a `/` y de ahí a `/onboarding` | redirige a `/` |
+| URL solicitada                       | Sin sesión                                            | Con sesión y `GET /api/users/me` → `null` | Con sesión y `GET /api/users/me` → `Profile` |
+| ------------------------------------ | ----------------------------------------------------- | ----------------------------------------- | -------------------------------------------- |
+| `/`                                  | redirige a `/auth/sign-in?redirect_url=%2F`           | redirige a `/onboarding`                  | `HomePage`                                   |
+| `/onboarding`                        | redirige a `/auth/sign-in?redirect_url=%2Fonboarding` | `OnboardingPage` (placeholder)            | redirige a `/`                               |
+| `/auth/sign-in/*`, `/auth/sign-up/*` | formulario de Clerk                                   | redirige a `/` y de ahí a `/onboarding`   | redirige a `/`                               |
 
 ## Implementation plan
 
@@ -142,13 +142,13 @@ Rutas resultantes:
 
 ## Risks
 
-| Risk | Mitigation |
-| --- | --- |
-| El backend aún no implementa `GET /api/users/me` o no tiene CORS para el origen de Vite | El contrato queda fijado en esta spec; la verificación se hace con el backend local o interceptando la petición en Playwright. No se avanza sin la respuesta acordada. |
-| La caché de TanStack Query muestra el perfil de un usuario a otro tras sign-out/sign-in sin recarga | Query key con `userId` y `queryClient.clear()` antes de `signOut`; hay criterio de aceptación específico. |
-| `getToken()` devuelve `null` o la sesión expira | Se lanza `ApiError(401)`; el guard muestra `ProfileLoadError` con "Sign out" en lugar de tratar al usuario como sin perfil. |
-| Un fallo transitorio de red bloquea la entrada a la app | `ProfileLoadError` ofrece "Retry" explícito y no redirige a `/onboarding`; se repite la petición con token fresco. |
-| El backend devuelve `404` en vez de `200 null` | Se mostraría `ProfileLoadError`; el contrato está documentado y se verifica durante la implementación. |
+| Risk                                                                                                | Mitigation                                                                                                                                                             |
+| --------------------------------------------------------------------------------------------------- | ---------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| El backend aún no implementa `GET /api/users/me` o no tiene CORS para el origen de Vite             | El contrato queda fijado en esta spec; la verificación se hace con el backend local o interceptando la petición en Playwright. No se avanza sin la respuesta acordada. |
+| La caché de TanStack Query muestra el perfil de un usuario a otro tras sign-out/sign-in sin recarga | Query key con `userId` y `queryClient.clear()` antes de `signOut`; hay criterio de aceptación específico.                                                              |
+| `getToken()` devuelve `null` o la sesión expira                                                     | Se lanza `ApiError(401)`; el guard muestra `ProfileLoadError` con "Sign out" en lugar de tratar al usuario como sin perfil.                                            |
+| Un fallo transitorio de red bloquea la entrada a la app                                             | `ProfileLoadError` ofrece "Retry" explícito y no redirige a `/onboarding`; se repite la petición con token fresco.                                                     |
+| El backend devuelve `404` en vez de `200 null`                                                      | Se mostraría `ProfileLoadError`; el contrato está documentado y se verifica durante la implementación.                                                                 |
 
 ## What is **not** in this spec
 
