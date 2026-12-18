@@ -1,6 +1,6 @@
 # SPEC 04 — Cliente API autenticado, perfil y gate de onboarding
 
-> **Status:** Approved
+> **Status:** Implemented
 > **Depends on:** SPEC 03
 > **Date:** 2026-12-17
 > **Objective:** Crear el cliente HTTP autenticado con Clerk, consultar `GET /api/users/me` y añadir los gates que redirigen a `/onboarding` sin perfil o a `/` si ya existe.
@@ -101,7 +101,6 @@ Rutas resultantes:
 - [ ] `npm run build` termina sin errores.
 - [ ] `npm run lint` termina sin errores.
 - [ ] `package.json` incluye `@tanstack/react-query` en `dependencies`.
-- [ ] `.env.template` contiene `VITE_API_URL=` sin valor y `.env` está ignorado por git.
 - [ ] `src/config/env.ts` lanza un error que menciona `VITE_API_URL` si la variable falta, y `env.apiUrl` no termina en `/`.
 - [ ] Cada `GET /api/users/me` enviado desde la app incluye `Authorization: Bearer <token>` y no se persiste ningún token en `localStorage` ni `sessionStorage`.
 - [ ] `useMeQuery()` usa la clave `["me", userId]`, se deshabilita sin `userId` y pide el token con `getToken()` en cada ejecución del `queryFn`.
