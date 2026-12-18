@@ -7,7 +7,6 @@ import { ProfileLoadError } from "@/features/profile/components/profile-load-err
 export const RedirectIfProfileExists = () => {
   const { data, isPending, isError, refetch } = useMeQuery()
 
-  console.log({ data })
   if (isPending) {
     return <SessionLoading />
   }

@@ -1,6 +1,7 @@
 import { RedirectIfAuthenticated } from "@/app/guards/redirect-if-authenticated"
 import { RedirectIfProfileExists } from "@/app/guards/redirect-if-profile-exists"
 import { RequireAuth } from "@/app/guards/require-auth"
+import { RequireProfile } from "@/app/guards/require-profile"
 import { AuthLayout } from "@/app/layouts/auth-layout"
 import { HomePage } from "@/features/auth/components/home-page"
 import { SignInPage } from "@/features/auth/components/sign-in-page"
@@ -13,8 +14,13 @@ export const router = createBrowserRouter([
     Component: RequireAuth,
     children: [
       {
-        index: true,
-        Component: HomePage,
+        Component: RequireProfile,
+        children: [
+          {
+            index: true,
+            Component: HomePage,
+          },
+        ],
       },
       {
         path: "onboarding",
