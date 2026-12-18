@@ -1,6 +1,5 @@
-export type Profile = {
-  id: string
-  displayName: string
-  username: string
-  avatarUrl: string | null
+import type { Profile } from "@/features/profile/dtos/profile"
+
+export interface GetMeResponse {
+  user: Profile | null
 }

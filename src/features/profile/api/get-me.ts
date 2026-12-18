@@ -1,7 +1,8 @@
 import { useAuth } from "@clerk/react"
 import { useQuery } from "@tanstack/react-query"
 
-import type { Profile } from "@/features/profile/types/profile"
+import { ProfileSchema, type Profile } from "@/features/profile/dtos/profile"
+import type { GetMeResponse } from "@/features/profile/types/profile"
 import { apiRequest } from "@/lib/api-client"
 import { ApiError } from "@/lib/api-error"
 
@@ -10,8 +11,10 @@ export const meQueryKey = (userId: string | null | undefined) => [
   userId,
 ]
 
-export function fetchMe(token: string): Promise<Profile | null> {
-  return apiRequest<Profile | null>("/api/users/me", { token })
+export async function fetchMe(token: string): Promise<Profile | null> {
+  const response = await apiRequest<GetMeResponse>("/api/users/me", { token })
+
+  return response.user === null ? null : ProfileSchema.parse(response.user)
 }
 
 export function useMeQuery() {
