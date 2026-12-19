@@ -1,6 +1,6 @@
 # SPEC 05 — Formulario de onboarding de perfil
 
-> **Status:** Draft
+> **Status:** Approved
 > **Depends on:** SPEC 04
 > **Date:** 2026-12-17
 > **Objective:** Sustituir el placeholder de `/onboarding` por un formulario que recopila y valida display name, username y un avatar de iniciales, y guarda el perfil con `PUT /api/users/me`.
@@ -90,7 +90,7 @@ type OnboardingFormState = {
 ## Implementation plan
 
 1. **Componentes UI y utilidades puras.** Añadir `Input` y `Label` de shadcn; crear `src/features/profile/utils/profile-form.ts` con `normalizeDisplayName`, `normalizeUsername`, `validateDisplayName`, `validateUsername` y `getInitials`. Manual: `npm run build` y `npm run lint` pasan.
-2. **Tipos y mutación de guardado.** Ampliar `src/features/profile/types/profile.ts`; crear `src/features/profile/api/update-me.ts` con `updateMe` y `useUpdateMeMutation`, que actualiza la caché `["me", userId]` en `onSuccess`. Manual: `npm run build` y `npm run lint` pasan.
+2. **Tipos y mutación de guardado.** Ampliar `src/features/profile/dtos/profile.ts`; crear `src/features/profile/api/update-me.ts` con `updateMe` y `useUpdateMeMutation`, que actualiza la caché `["me", userId]` en `onSuccess`. Manual: `npm run build` y `npm run lint` pasan.
 3. **Formulario completo con guardado.** Sustituir el placeholder de `onboarding-page.tsx` por el formulario con avatar de iniciales, inputs prellenados, validación local, estado de guardado y llamada a `useUpdateMeMutation`. En este paso cualquier `ApiError` se muestra como error general. Manual: con perfil `null`, rellenar datos válidos y guardar; el navegador aterriza en `/`; con datos inválidos no sale ninguna petición.
 4. **Errores de campo del backend.** En `onboarding-page.tsx`, si `ApiError.errors` contiene `displayName` o `username`, mover esos mensajes a `fieldErrors`; el resto va a `formError`. Manual: forzar un `409` de username duplicado y ver el mensaje bajo el campo Username sin perder lo escrito.
 
