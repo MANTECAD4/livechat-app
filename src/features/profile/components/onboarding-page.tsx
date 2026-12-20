@@ -1,66 +1,20 @@
-import { zodResolver } from "@hookform/resolvers/zod"
-import { useUser } from "@clerk/react"
-import { useForm } from "react-hook-form"
-
 import { Button } from "@/components/ui/button"
 import { Input } from "@/components/ui/input"
 import { Label } from "@/components/ui/label"
-import { useUpdateMeMutation } from "@/features/profile/api/update-me"
-import {
-  normalizeDisplayName,
-  UpdateProfileInputSchema,
-  type UpdateProfileFormValues,
-  type UpdateProfileInput,
-} from "@/features/profile/dtos/profile"
+import { useOnboarding } from "@/features/profile/hooks/useOnboarding"
 import { getInitials } from "@/features/profile/utils/profile-form"
-import { ApiError } from "@/lib/api-error"
-
-const SAVE_ERROR_FALLBACK =
-  "Could not save your profile. Please try again."
 
 export const OnboardingPage = () => {
-  const { user } = useUser()
-  const updateMeMutation = useUpdateMeMutation()
-
-  const initialDisplayName = normalizeDisplayName(
-    [user?.firstName, user?.lastName].filter(Boolean).join(" ")
-  )
-
   const {
     register,
+    clearFieldErrors,
+    initialDisplayName,
+    onSubmit,
+    errors,
     handleSubmit,
     setValue,
-    setError,
-    clearErrors,
-    formState: { errors },
-  } = useForm<UpdateProfileFormValues, unknown, UpdateProfileInput>({
-    resolver: zodResolver(UpdateProfileInputSchema),
-    mode: "onSubmit",
-    reValidateMode: "onSubmit",
-    defaultValues: {
-      displayName: initialDisplayName,
-      username: "",
-    },
-  })
-
-  const clearFieldErrors = (field: "displayName" | "username") => {
-    clearErrors(field)
-    clearErrors("root")
-  }
-
-  const onSubmit = async (input: UpdateProfileInput) => {
-    try {
-      await updateMeMutation.mutateAsync(input)
-    } catch (error) {
-      const message =
-        error instanceof ApiError
-          ? error.message || SAVE_ERROR_FALLBACK
-          : SAVE_ERROR_FALLBACK
-
-      setError("root.server", { message })
-    }
-  }
-
+    updateMeMutation,
+  } = useOnboarding()
   return (
     <div className="flex min-h-screen flex-col items-center justify-center p-4">
       <div className="flex w-full max-w-sm flex-col gap-6">
@@ -89,10 +43,7 @@ export const OnboardingPage = () => {
               })}
             />
             {errors.displayName ? (
-              <p
-                id="displayName-error"
-                className="text-sm text-destructive"
-              >
+              <p id="displayName-error" className="text-sm text-destructive">
                 {errors.displayName.message}
               </p>
             ) : null}
@@ -105,9 +56,7 @@ export const OnboardingPage = () => {
               autoCapitalize="none"
               spellCheck={false}
               aria-invalid={Boolean(errors.username)}
-              aria-describedby={
-                errors.username ? "username-error" : undefined
-              }
+              aria-describedby={errors.username ? "username-error" : undefined}
               {...register("username", {
                 onChange: (event) => {
                   const value = event.target.value.toLowerCase()
