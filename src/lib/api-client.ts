@@ -1,10 +1,10 @@
+import { getToken } from "@clerk/react"
 import axios from "axios"
 
 import { env } from "@/config/env"
 import { ApiError, apiErrorFromResponse } from "@/lib/api-error"
 
 type ApiRequestOptions = {
-  token: string
   method?: string
   body?: unknown
 }
@@ -16,16 +16,27 @@ const apiClient = axios.create({
   },
 })
 
+apiClient.interceptors.request.use(async (config) => {
+  const token = await getToken()
+
+  if (!token) {
+    throw new ApiError(401, "Missing session token")
+  }
+
+  config.headers.Authorization = `Bearer ${token}`
+
+  return config
+})
+
 export async function apiRequest<T>(
   path: string,
-  { token, method = "GET", body }: ApiRequestOptions
+  { method = "GET", body }: ApiRequestOptions = {}
 ): Promise<T> {
   try {
     const response = await apiClient.request<T>({
       url: path,
       method,
       headers: {
-        Authorization: `Bearer ${token}`,
         ...(body !== undefined ? { "Content-Type": "application/json" } : {}),
       },
       data: body,
