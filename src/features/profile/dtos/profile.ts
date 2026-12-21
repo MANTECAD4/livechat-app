@@ -14,6 +14,11 @@ export const normalizeDisplayName = (value: string) =>
 
 const usernamePattern = /^[a-z0-9_]{3,20}$/
 
+export const normalizeUsername = (value: string) => value.trim().toLowerCase()
+
+export const isValidUsername = (value: string) =>
+  usernamePattern.test(normalizeUsername(value))
+
 export const UpdateProfileInputSchema = z.object({
   displayName: z
     .string()
@@ -38,7 +43,7 @@ export const UpdateProfileInputSchema = z.object({
     ),
   username: z
     .string()
-    .transform((value) => value.trim().toLowerCase())
+    .transform(normalizeUsername)
     .pipe(
       z.string().superRefine((value, ctx) => {
         if (value.length === 0) {
@@ -49,7 +54,7 @@ export const UpdateProfileInputSchema = z.object({
           return
         }
 
-        if (!usernamePattern.test(value)) {
+        if (!isValidUsername(value)) {
           ctx.addIssue({
             code: "custom",
             message:
@@ -62,3 +67,9 @@ export const UpdateProfileInputSchema = z.object({
 
 export type UpdateProfileFormValues = z.input<typeof UpdateProfileInputSchema>
 export type UpdateProfileInput = z.infer<typeof UpdateProfileInputSchema>
+
+export const CheckUsernameResponseSchema = z.object({
+  isAvailable: z.boolean(),
+})
+
+export type CheckUsernameResponse = z.infer<typeof CheckUsernameResponseSchema>

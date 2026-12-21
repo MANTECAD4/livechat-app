@@ -1,16 +1,10 @@
 export class ApiError extends Error {
   status: number
-  errors?: Record<string, string>
 
-  constructor(
-    status: number,
-    message: string,
-    errors?: Record<string, string>
-  ) {
+  constructor(status: number, message: string) {
     super(message)
     this.name = "ApiError"
     this.status = status
-    this.errors = errors
   }
 }
 
@@ -26,31 +20,17 @@ function getStringField(
   return typeof fieldValue === "string" ? fieldValue : undefined
 }
 
-function getErrorsField(
-  value: Record<string, unknown>
-): Record<string, string> | undefined {
-  const errors = value.errors
-
-  if (!isRecord(errors)) {
-    return undefined
-  }
-
-  const entries = Object.entries(errors)
-
-  if (!entries.every(([, error]) => typeof error === "string")) {
-    return undefined
-  }
-
-  return errors as Record<string, string>
-}
-
 export function apiErrorFromResponse(status: number, body: unknown): ApiError {
   const data = isRecord(body) ? body : undefined
+
+  // Forma anidada que devuelve el backend:
+  // { ok: false, error: { title, message, code, details } }
+  const nestedError = data && isRecord(data.error) ? data.error : undefined
   const message =
+    (nestedError && getStringField(nestedError, "message")) ||
     (data && getStringField(data, "message")) ||
     (data && getStringField(data, "error")) ||
     `Request failed with status ${status}`
-  const errors = data ? getErrorsField(data) : undefined
 
-  return new ApiError(status, message, errors)
+  return new ApiError(status, message)
 }
