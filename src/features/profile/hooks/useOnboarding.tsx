@@ -46,8 +46,13 @@ export const useOnboarding = () => {
 
   const onSubmit = async (input: UpdateProfileInput) => {
     try {
-      await updateMeMutation.mutateAsync(input)
+      const email = user?.emailAddresses.at(0)?.toString()
+      await updateMeMutation.mutateAsync({
+        email: email!,
+        ...input,
+      })
     } catch (error) {
+      console.log(error)
       if (error instanceof ApiError && error.errors) {
         const apiErrors = error.errors
         const fieldErrors = PROFILE_FIELDS.flatMap((field) => {

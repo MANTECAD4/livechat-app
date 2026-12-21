@@ -1,7 +1,6 @@
 import { useAuth } from "@clerk/react"
 import { useMutation, useQueryClient } from "@tanstack/react-query"
 
-import { meQueryKey } from "@/features/profile/api/get-me"
 import {
   ProfileSchema,
   type Profile,
@@ -9,14 +8,22 @@ import {
 } from "@/features/profile/dtos/profile"
 import { apiRequest } from "@/lib/api-client"
 import { ApiError } from "@/lib/api-error"
+import type { SetMeResponse } from "@/features/profile/types/profile"
+import z from "zod"
 
-export async function updateMe(input: UpdateProfileInput): Promise<Profile> {
-  const response = await apiRequest<Profile>("/api/users/me", {
+export async function updateMe(
+  submitData: UpdateProfileInput & { email: string }
+): Promise<Profile> {
+  const { user } = await apiRequest<SetMeResponse>("/api/users/me", {
     method: "PUT",
-    body: input,
+    body: submitData,
   })
 
-  return ProfileSchema.parse(response)
+  const result = ProfileSchema.safeParse(user)
+  if (result.error) {
+    throw new Error(z.prettifyError(result.error))
+  }
+  return result.data
 }
 
 export function useUpdateMeMutation() {
@@ -30,7 +37,7 @@ export function useUpdateMeMutation() {
         throw new ApiError(401, "Missing session token")
       }
 
-      queryClient.setQueryData(meQueryKey(userId), profile)
+      queryClient.setQueryData(["me", userId], profile)
     },
   })
 }
