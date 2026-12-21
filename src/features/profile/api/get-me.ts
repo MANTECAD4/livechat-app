@@ -5,11 +5,6 @@ import { ProfileSchema, type Profile } from "@/features/profile/dtos/profile"
 import type { GetMeResponse } from "@/features/profile/types/profile"
 import { apiRequest } from "@/lib/api-client"
 
-export const meQueryKey = (userId: string | null | undefined) => [
-  "me",
-  userId,
-]
-
 export async function fetchMe(): Promise<Profile | null> {
   const response = await apiRequest<GetMeResponse>("/api/users/me")
 
@@ -20,7 +15,7 @@ export function useMeQuery() {
   const { userId } = useAuth()
 
   return useQuery({
-    queryKey: meQueryKey(userId),
+    queryKey: ["me", userId],
     enabled: Boolean(userId),
     queryFn: fetchMe,
   })
