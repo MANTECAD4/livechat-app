@@ -1,4 +1,4 @@
-import { LoaderCircleIcon } from "lucide-react"
+import { LoaderCircleIcon, UserRound } from "lucide-react"
 
 import { Button } from "@/components/ui/button"
 import { Input } from "@/components/ui/input"
@@ -6,11 +6,17 @@ import { Label } from "@/components/ui/label"
 import { useOnboarding } from "@/features/profile/hooks/use-onboarding"
 import { getInitials } from "@/features/profile/utils/profile-form"
 
+const inputClassName =
+  "h-11 rounded-[11px] border-ob-field-border bg-ob-field px-[13px] text-[13px] text-ob-foreground placeholder:text-ob-placeholder focus-visible:border-ob-focus focus-visible:ring-ob-focus-ring md:text-[13px] dark:bg-ob-field"
+const labelClassName =
+  "mb-[7px] text-[11px] leading-none font-bold text-ob-label"
+
 export const OnboardingPage = () => {
   const {
     register,
     clearFieldErrors,
     initialDisplayName,
+    avatarUrl,
     onSubmit,
     errors,
     handleSubmit,
@@ -19,73 +25,104 @@ export const OnboardingPage = () => {
     usernameAvailability,
   } = useOnboarding()
 
+  console.log({ avatarUrl })
+
+  const avatarInitials = getInitials(initialDisplayName)
   const isUsernameTaken = usernameAvailability === "taken"
-  const usernameDescribedBy =
-    [
-      errors.username ? "username-error" : null,
-      usernameAvailability !== "idle" ? "username-status" : null,
-    ]
-      .filter(Boolean)
-      .join(" ") || undefined
+  const usernameDescribedBy = [
+    "username-hint",
+    errors.username ? "username-error" : null,
+    usernameAvailability !== "idle" ? "username-status" : null,
+  ]
+    .filter(Boolean)
+    .join(" ")
   const isSaveDisabled =
     updateMeMutation.isPending ||
     usernameAvailability === "checking" ||
     isUsernameTaken
 
   return (
-    <div className="flex min-h-screen flex-col items-center justify-center p-4">
-      <div className="flex w-full max-w-sm flex-col gap-6">
-        <h1 className="text-center text-xl font-semibold">
-          Complete your profile
-        </h1>
-        <div className="mx-auto flex size-20 items-center justify-center rounded-full bg-muted text-2xl font-medium text-muted-foreground">
-          {getInitials(initialDisplayName)}
+    <div className="flex min-h-screen items-center justify-center bg-ob-canvas p-7 max-[480px]:p-3.5">
+      <div className="w-full max-w-[440px] rounded-[22px] border border-ob-card-border bg-ob-card p-[30px] text-ob-foreground shadow-ob max-[480px]:px-[21px] max-[480px]:py-[25px]">
+        <div
+          aria-hidden="true"
+          className="mb-[19px] flex size-[42px] items-center justify-center rounded-[14px] bg-ob-primary text-[19px] font-bold text-white"
+        >
+          c
         </div>
+        <h1 className="mb-[7px] text-[24px] font-bold tracking-[-0.6px] text-ob-foreground">
+          Make yourself at home.
+        </h1>
+        <p className="mb-[23px] text-[13px] leading-[1.55] text-ob-muted">
+          Create your profile to start conversations with your people.
+        </p>
         <form
           noValidate
-          className="flex flex-col gap-4"
+          className="flex flex-col"
           onSubmit={handleSubmit(onSubmit)}
         >
-          <div className="flex flex-col gap-2">
-            <Label htmlFor="displayName">Display name</Label>
+          <div className="mb-4">
+            <Label htmlFor="displayName" className={labelClassName}>
+              Your name
+            </Label>
             <Input
               id="displayName"
               autoComplete="name"
+              placeholder="e.g. Jamie Parker"
               aria-invalid={Boolean(errors.displayName)}
               aria-describedby={
                 errors.displayName ? "displayName-error" : undefined
               }
+              className={inputClassName}
               {...register("displayName", {
                 onChange: () => clearFieldErrors("displayName"),
               })}
             />
             {errors.displayName ? (
-              <p id="displayName-error" className="text-sm text-destructive">
+              <p
+                id="displayName-error"
+                className="mt-[4px] text-[11px] text-destructive"
+              >
                 {errors.displayName.message}
               </p>
             ) : null}
           </div>
-          <div className="flex flex-col gap-2">
-            <Label htmlFor="username">Username</Label>
-            <Input
-              id="username"
-              autoComplete="off"
-              autoCapitalize="none"
-              spellCheck={false}
-              aria-invalid={Boolean(errors.username) || isUsernameTaken}
-              aria-describedby={usernameDescribedBy}
-              {...register("username", {
-                onChange: (event) => {
-                  const value = event.target.value.toLowerCase()
+          <div className="mb-4">
+            <Label htmlFor="username" className={labelClassName}>
+              Username
+            </Label>
+            <div className="relative">
+              <span
+                aria-hidden="true"
+                className="pointer-events-none absolute top-[13px] left-[13px] text-[13px] text-ob-hint"
+              >
+                @
+              </span>
+              <Input
+                id="username"
+                autoComplete="off"
+                autoCapitalize="none"
+                spellCheck={false}
+                placeholder="jamieparker"
+                aria-invalid={Boolean(errors.username) || isUsernameTaken}
+                aria-describedby={usernameDescribedBy}
+                className={`${inputClassName} pl-[29px]`}
+                {...register("username", {
+                  onChange: (event) => {
+                    const value = event.target.value.toLowerCase()
 
-                  setValue("username", value, { shouldValidate: false })
-                  clearFieldErrors("username")
-                },
-              })}
-            />
-            <div className="flex min-h-5 flex-col">
+                    setValue("username", value, { shouldValidate: false })
+                    clearFieldErrors("username")
+                  },
+                })}
+              />
+            </div>
+            <p id="username-hint" className="mt-[4px] text-[10px] text-ob-hint">
+              Your unique handle. Letters, numbers, and underscores.
+            </p>
+            <div className="mt-[4px] flex min-h-5 flex-col">
               {errors.username ? (
-                <p id="username-error" className="text-sm text-destructive">
+                <p id="username-error" className="text-[11px] text-destructive">
                   {errors.username.message}
                 </p>
               ) : null}
@@ -99,7 +136,7 @@ export const OnboardingPage = () => {
                   <span className="flex h-5 items-center">
                     <LoaderCircleIcon
                       aria-hidden="true"
-                      className="size-4 animate-spin text-muted-foreground"
+                      className="size-3.5 animate-spin text-ob-muted"
                     />
                     <span className="sr-only">
                       Checking username availability
@@ -107,34 +144,48 @@ export const OnboardingPage = () => {
                   </span>
                 ) : null}
                 {usernameAvailability === "available" ? (
-                  <p className="text-sm text-emerald-600 dark:text-emerald-400">
+                  <p className="text-[11px] text-emerald-600 dark:text-emerald-400">
                     Username is available.
                   </p>
                 ) : null}
                 {usernameAvailability === "taken" ? (
-                  <p className="text-sm text-destructive">
+                  <p className="text-[11px] text-destructive">
                     Username is already taken.
                   </p>
                 ) : null}
                 {usernameAvailability === "error" ? (
-                  <p className="text-sm text-destructive">
+                  <p className="text-[11px] text-destructive">
                     Could not check username availability.
                   </p>
                 ) : null}
               </div>
             </div>
           </div>
-          {errors.root?.server ? (
-            <p
-              role="alert"
-              className="text-sm whitespace-pre-line text-destructive"
-            >
-              {errors.root.server.message}
-            </p>
-          ) : null}
-          <Button type="submit" disabled={isSaveDisabled}>
-            {updateMeMutation.isPending ? "Saving…" : "Save profile"}
+          <div className="mb-[19px] flex size-[54px] shrink-0 items-center justify-center overflow-hidden rounded-full border border-ob-field-border bg-ob-avatar-bg text-ob-avatar-foreground">
+            {avatarUrl !== null ? (
+              <img src={avatarUrl} alt="" className="size-full object-cover" />
+            ) : avatarInitials ? (
+              <span className="text-lg font-bold">{avatarInitials}</span>
+            ) : (
+              <UserRound aria-hidden="true" className="size-6" />
+            )}
+          </div>
+          <p
+            role="alert"
+            className="mb-2 min-h-[17px] text-[11px] whitespace-pre-line text-destructive"
+          >
+            {errors.root?.server?.message}
+          </p>
+          <Button
+            type="submit"
+            disabled={isSaveDisabled}
+            className="h-[46px] w-full rounded-[12px] bg-ob-primary text-[13px] font-bold text-white transition-colors hover:bg-ob-primary-hover focus-visible:border-transparent focus-visible:ring-0 focus-visible:outline-[3px] focus-visible:outline-offset-2 focus-visible:outline-ob-focus focus-visible:outline-solid disabled:pointer-events-auto disabled:cursor-not-allowed disabled:opacity-60 disabled:hover:bg-ob-primary"
+          >
+            {updateMeMutation.isPending ? "Saving…" : "Submit"}
           </Button>
+          <p className="mt-[13px] text-center text-[10px] leading-[1.5] text-ob-muted">
+            Your username helps friends find you.
+          </p>
         </form>
       </div>
     </div>

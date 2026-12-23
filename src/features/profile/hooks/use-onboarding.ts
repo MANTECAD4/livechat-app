@@ -110,7 +110,7 @@ export const useOnboarding = () => {
     register,
     clearFieldErrors,
     initialDisplayName,
-    avatarUrl: user?.hasImage ? user.imageUrl : null,
+    avatarUrl: user && user.hasImage ? user.imageUrl : null,
     onSubmit,
     errors,
     handleSubmit,
