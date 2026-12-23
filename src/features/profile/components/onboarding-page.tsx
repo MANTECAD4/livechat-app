@@ -3,7 +3,7 @@ import { LoaderCircleIcon } from "lucide-react"
 import { Button } from "@/components/ui/button"
 import { Input } from "@/components/ui/input"
 import { Label } from "@/components/ui/label"
-import { useOnboarding } from "@/features/profile/hooks/useOnboarding"
+import { useOnboarding } from "@/features/profile/hooks/use-onboarding"
 import { getInitials } from "@/features/profile/utils/profile-form"
 
 export const OnboardingPage = () => {
