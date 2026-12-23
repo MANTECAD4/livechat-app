@@ -1,9 +1,11 @@
 import { SignUp } from "@clerk/react"
 
+import { AuthCard } from "@/features/auth/components/auth-card"
+
 export const SignUpPage = () => {
   return (
-    <div className="flex min-h-screen items-center justify-center p-4">
+    <AuthCard>
       <SignUp routing="path" path="/auth/sign-up" />
-    </div>
+    </AuthCard>
   )
 }
