@@ -25,8 +25,6 @@ export const OnboardingPage = () => {
     usernameAvailability,
   } = useOnboarding()
 
-  console.log({ avatarUrl })
-
   const avatarInitials = getInitials(initialDisplayName)
   const isUsernameTaken = usernameAvailability === "taken"
   const usernameDescribedBy = [
