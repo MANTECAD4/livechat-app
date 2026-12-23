@@ -1,6 +1,6 @@
 # SPEC 06 — Rediseño de la tarjeta de onboarding
 
-> **Status:** Approved
+> **Status:** Implemented
 > **Depends on:** SPEC 04, SPEC 05
 > **Date:** 2026-12-22
 > **Objective:** Rediseñar `/onboarding` como una tarjeta centrada con el estilo visual de `references/onboarding.html` (marca, copy adaptado y avatar Clerk → iniciales → icono) manteniendo intacta la lógica de formulario, validación y disponibilidad de SPEC 05.
