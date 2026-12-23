@@ -2,7 +2,7 @@ export function getInitials(displayName: string): string {
   const normalized = displayName.trim().replace(/\s+/g, " ")
 
   if (!normalized) {
-    return "?"
+    return ""
   }
 
   return normalized

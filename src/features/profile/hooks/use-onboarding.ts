@@ -8,7 +8,7 @@ import {
   type UpdateProfileFormValues,
   type UpdateProfileInput,
 } from "@/features/profile/dtos/profile"
-import { useDebouncedValue } from "@/features/profile/hooks/use-debounced-value"
+import { useDebouncedValue } from "@/hooks/use-debounced-value"
 import type { ProfileField } from "@/features/profile/types/profile"
 import { ApiError } from "@/lib/api-error"
 import { useUser } from "@clerk/react"
@@ -110,6 +110,7 @@ export const useOnboarding = () => {
     register,
     clearFieldErrors,
     initialDisplayName,
+    avatarUrl: user && user.hasImage ? user.imageUrl : null,
     onSubmit,
     errors,
     handleSubmit,

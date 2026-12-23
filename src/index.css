@@ -41,6 +41,23 @@
     --color-card: var(--card);
     --color-foreground: var(--foreground);
     --color-background: var(--background);
+    --color-ob-avatar-foreground: var(--ob-avatar-foreground);
+    --color-ob-avatar-bg: var(--ob-avatar-bg);
+    --color-ob-focus-ring: var(--ob-focus-ring);
+    --color-ob-focus: var(--ob-focus);
+    --color-ob-primary-hover: var(--ob-primary-hover);
+    --color-ob-primary: var(--ob-primary);
+    --color-ob-hint: var(--ob-hint);
+    --color-ob-placeholder: var(--ob-placeholder);
+    --color-ob-field-border: var(--ob-field-border);
+    --color-ob-field: var(--ob-field);
+    --color-ob-label: var(--ob-label);
+    --color-ob-muted: var(--ob-muted);
+    --color-ob-foreground: var(--ob-foreground);
+    --color-ob-card-border: var(--ob-card-border);
+    --color-ob-card: var(--ob-card);
+    --color-ob-canvas: var(--ob-canvas);
+    --shadow-ob: var(--ob-shadow);
     --radius-sm: calc(var(--radius) * 0.6);
     --radius-md: calc(var(--radius) * 0.8);
     --radius-lg: var(--radius);
@@ -83,6 +100,23 @@
     --sidebar-accent-foreground: oklch(0.205 0 0);
     --sidebar-border: oklch(0.922 0 0);
     --sidebar-ring: oklch(0.708 0 0);
+    --ob-canvas: #f4f8f7;
+    --ob-card: #ffffff;
+    --ob-card-border: #e6eeee;
+    --ob-foreground: #172b31;
+    --ob-muted: #829397;
+    --ob-label: #304449;
+    --ob-field: #f5f8f8;
+    --ob-field-border: #e1eaea;
+    --ob-placeholder: #a5b1b2;
+    --ob-hint: #829397;
+    --ob-primary: #087f78;
+    --ob-primary-hover: #099188;
+    --ob-focus: #087f78;
+    --ob-focus-ring: rgba(8, 127, 120, 0.16);
+    --ob-avatar-bg: #e2f4f1;
+    --ob-avatar-foreground: #087f78;
+    --ob-shadow: 0 24px 70px rgba(29, 61, 64, 0.12);
 }
 
 .dark {
@@ -117,6 +151,23 @@
     --sidebar-accent-foreground: oklch(0.985 0 0);
     --sidebar-border: oklch(1 0 0 / 10%);
     --sidebar-ring: oklch(0.556 0 0);
+    --ob-canvas: #0d191b;
+    --ob-card: #142326;
+    --ob-card-border: #304548;
+    --ob-foreground: #e5eeee;
+    --ob-muted: #9aadae;
+    --ob-label: #cfdddd;
+    --ob-field: #192a2d;
+    --ob-field-border: #304548;
+    --ob-placeholder: #819496;
+    --ob-hint: #819496;
+    --ob-primary: #087f78;
+    --ob-primary-hover: #099188;
+    --ob-focus: #56c2b4;
+    --ob-focus-ring: rgba(38, 166, 154, 0.16);
+    --ob-avatar-bg: #203235;
+    --ob-avatar-foreground: #9db0b1;
+    --ob-shadow: 0 30px 90px rgba(0, 0, 0, 0.5);
 }
 
 @layer base {
