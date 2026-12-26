@@ -4,6 +4,7 @@ import { shadcn } from "@clerk/ui/themes"
 
 import { router } from "@/app/router"
 import { env } from "@/config/env"
+import { clerkAuthLocalization } from "@/features/auth/utils/clerk-localization"
 
 export const ClerkAuthProvider = ({ children }: PropsWithChildren) => {
   return (
@@ -16,6 +17,7 @@ export const ClerkAuthProvider = ({ children }: PropsWithChildren) => {
       signUpUrl="/auth/sign-up"
       signInFallbackRedirectUrl="/"
       signUpFallbackRedirectUrl="/"
+      localization={clerkAuthLocalization}
     >
       {children}
     </ClerkProvider>

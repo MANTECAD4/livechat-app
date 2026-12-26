@@ -1,9 +1,16 @@
 import { SignUp } from "@clerk/react"
 
+import { AuthCard } from "@/features/auth/components/auth-card"
+import { clerkAuthAppearance } from "@/features/auth/utils/clerk-appearance"
+
 export const SignUpPage = () => {
   return (
-    <div className="flex min-h-screen items-center justify-center p-4">
-      <SignUp routing="path" path="/auth/sign-up" />
-    </div>
+    <AuthCard>
+      <SignUp
+        routing="path"
+        path="/auth/sign-up"
+        appearance={clerkAuthAppearance}
+      />
+    </AuthCard>
   )
 }
