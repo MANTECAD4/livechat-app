@@ -28,7 +28,7 @@ export const clerkAuthAppearance: Appearance = {
   },
   elements: {
     rootBox: "w-full border-0 bg-transparent p-0 shadow-none",
-    cardBox: "w-full border-0 bg-transparent p-0 shadow-none",
+    cardBox: "w-full border-0 bg-transparent px-1 shadow-none",
     card: "w-full border-0 bg-transparent p-0 shadow-none",
     logoBox: "hidden",
     logoImage: "hidden",
@@ -61,7 +61,7 @@ export const clerkAuthAppearance: Appearance = {
     footerActionText: "text-[11px] text-ob-muted",
     footerActionLink:
       "font-bold text-ob-primary transition-colors hover:text-ob-primary-hover focus-visible:text-ob-primary-hover focus-visible:outline-[3px] focus-visible:outline-offset-2 focus-visible:outline-ob-focus focus-visible:outline-solid",
-    footerItem: "p-0 text-[11px] text-ob-muted",
+    footerItem: " text-[11px] text-ob-muted",
     identityPreview:
       "rounded-[11px] border border-ob-field-border bg-ob-field text-ob-foreground",
     identityPreviewText: "text-[13px] text-ob-foreground",
