@@ -78,6 +78,7 @@ export const clerkAuthAppearance: Appearance = {
       "text-ob-primary transition-colors hover:text-ob-primary-hover focus-visible:outline-[3px] focus-visible:outline-offset-2 focus-visible:outline-ob-focus focus-visible:outline-solid",
     alert: "border-0 bg-transparent p-0",
     alertText: "text-[11px] text-destructive",
-    lastAuthenticationStrategyBadge: "mr-2.5 border-input text-[0.65rem]",
+    lastAuthenticationStrategyBadge:
+      "mr-2.5 border-input text-[0.65rem] z-index-10 bg-ob-card",
   },
 }

@@ -1,5 +1,5 @@
 import { useUsernameAvailabilityQuery } from "@/features/profile/api/check-username"
-import { useUpdateMeMutation } from "@/features/profile/api/update-me"
+import { useLocalRegisterMutation } from "@/features/profile/api/local-register"
 import {
   isValidUsername,
   normalizeDisplayName,
@@ -23,7 +23,7 @@ type UsernameAvailability =
 
 export const useOnboarding = () => {
   const { user } = useUser()
-  const updateMeMutation = useUpdateMeMutation()
+  const updateMeMutation = useLocalRegisterMutation()
 
   const initialDisplayName = normalizeDisplayName(
     [user?.firstName, user?.lastName].filter(Boolean).join(" ")
