@@ -208,7 +208,7 @@ export const OnboardingPage = () => {
                   title="Remove profile picture"
                   disabled={isAvatarBusy}
                   onClick={removeAvatar}
-                  className="absolute -top-1 -right-1 flex size-6 items-center justify-center rounded-full border-2 border-ob-card bg-ob-primary text-white transition-colors hover:bg-ob-primary-hover focus-visible:outline-[3px] focus-visible:outline-offset-2 focus-visible:outline-ob-focus focus-visible:outline-solid disabled:cursor-not-allowed disabled:opacity-60"
+                  className="absolute -top-1 -right-1 flex size-6 cursor-pointer items-center justify-center rounded-full border-2 border-ob-card bg-ob-primary text-white transition-colors hover:bg-ob-primary-hover focus-visible:outline-[3px] focus-visible:outline-offset-2 focus-visible:outline-ob-focus focus-visible:outline-solid disabled:cursor-not-allowed disabled:opacity-60"
                 >
                   <XIcon aria-hidden="true" className="size-3" />
                 </button>
