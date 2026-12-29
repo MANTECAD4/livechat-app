@@ -1,4 +1,4 @@
-import { LoaderCircleIcon, UserRound } from "lucide-react"
+import { LoaderCircleIcon, UserRound, XIcon } from "lucide-react"
 
 import { Button } from "@/components/ui/button"
 import { Input } from "@/components/ui/input"
@@ -17,6 +17,11 @@ export const OnboardingPage = () => {
     clearFieldErrors,
     initialDisplayName,
     avatarUrl,
+    previewUrl,
+    avatarStatus,
+    avatarFileError,
+    selectAvatarFile,
+    removeAvatar,
     onSubmit,
     errors,
     handleSubmit,
@@ -26,6 +31,14 @@ export const OnboardingPage = () => {
   } = useOnboarding()
 
   const avatarInitials = getInitials(initialDisplayName)
+  const avatarImageUrl = previewUrl ?? avatarUrl
+  const isAvatarBusy = avatarStatus !== "idle"
+  const avatarDescribedBy = [
+    "avatar-help",
+    avatarFileError ? "avatar-error" : null,
+  ]
+    .filter(Boolean)
+    .join(" ")
   const isUsernameTaken = usernameAvailability === "taken"
   const usernameDescribedBy = [
     "username-hint",
@@ -36,6 +49,7 @@ export const OnboardingPage = () => {
     .join(" ")
   const isSaveDisabled =
     updateMeMutation.isPending ||
+    avatarStatus !== "idle" ||
     usernameAvailability === "checking" ||
     isUsernameTaken
 
@@ -159,15 +173,85 @@ export const OnboardingPage = () => {
               </div>
             </div>
           </div>
-          <div className="mb-[19px] flex size-[54px] shrink-0 items-center justify-center overflow-hidden rounded-full border border-ob-field-border bg-ob-avatar-bg text-ob-avatar-foreground">
-            {avatarUrl !== null ? (
-              <img src={avatarUrl} alt="" className="size-full object-cover" />
-            ) : avatarInitials ? (
-              <span className="text-lg font-bold">{avatarInitials}</span>
-            ) : (
-              <UserRound aria-hidden="true" className="size-6" />
-            )}
+          <div className="mb-[19px] flex items-center gap-[13px]">
+            <div className="relative shrink-0">
+              <div className="relative flex size-13.5 items-center justify-center overflow-hidden rounded-full border border-ob-field-border bg-ob-avatar-bg text-ob-avatar-foreground">
+                {avatarImageUrl !== null ? (
+                  <img
+                    src={avatarImageUrl}
+                    alt="Profile picture preview"
+                    className="size-full object-cover"
+                  />
+                ) : avatarInitials ? (
+                  <span className="text-lg font-bold">{avatarInitials}</span>
+                ) : (
+                  <UserRound aria-hidden="true" className="size-6" />
+                )}
+                {isAvatarBusy ? (
+                  <div className="absolute inset-0 flex items-center justify-center bg-ob-card/70">
+                    <LoaderCircleIcon
+                      aria-hidden="true"
+                      className="size-5 animate-spin text-ob-focus"
+                    />
+                    <span role="status" aria-live="polite" className="sr-only">
+                      {avatarStatus === "uploading"
+                        ? "Uploading profile picture"
+                        : "Removing profile picture"}
+                    </span>
+                  </div>
+                ) : null}
+              </div>
+              {avatarUrl !== null ? (
+                <button
+                  type="button"
+                  aria-label="Remove profile picture"
+                  title="Remove profile picture"
+                  disabled={isAvatarBusy}
+                  onClick={removeAvatar}
+                  className="absolute -top-1 -right-1 flex size-6 cursor-pointer items-center justify-center rounded-full border-2 border-ob-card bg-ob-primary text-white transition-colors hover:bg-ob-primary-hover focus-visible:outline-[3px] focus-visible:outline-offset-2 focus-visible:outline-ob-focus focus-visible:outline-solid disabled:cursor-not-allowed disabled:opacity-60"
+                >
+                  <XIcon aria-hidden="true" className="size-3" />
+                </button>
+              ) : null}
+            </div>
+            <div className="text-[11px] leading-[1.5] text-ob-muted">
+              <input
+                id="avatar-input"
+                type="file"
+                accept="image/jpeg,image/png"
+                className="peer sr-only"
+                disabled={isAvatarBusy}
+                aria-invalid={Boolean(avatarFileError)}
+                aria-describedby={avatarDescribedBy}
+                onChange={(event) => {
+                  const file = event.currentTarget.files?.[0]
+
+                  event.currentTarget.value = ""
+
+                  if (file) {
+                    selectAvatarFile(file)
+                  }
+                }}
+              />
+              <label
+                htmlFor="avatar-input"
+                className="inline-block cursor-pointer font-bold text-ob-focus peer-focus-visible:outline-[3px] peer-focus-visible:outline-offset-2 peer-focus-visible:outline-ob-focus peer-focus-visible:outline-solid peer-disabled:cursor-not-allowed peer-disabled:opacity-60"
+              >
+                {avatarUrl === null && previewUrl === null
+                  ? "Add a profile picture (optional)"
+                  : "Change profile picture"}
+              </label>
+              <p id="avatar-help">JPG or PNG, up to 5 MB</p>
+            </div>
           </div>
+          {avatarFileError ? (
+            <p
+              id="avatar-error"
+              className="mt-[4px] text-[11px] text-destructive"
+            >
+              {avatarFileError}
+            </p>
+          ) : null}
           <p
             role="alert"
             className="mb-2 min-h-[17px] text-[11px] whitespace-pre-line text-destructive"

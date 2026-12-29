@@ -11,10 +11,15 @@ import { ApiError } from "@/lib/api-error"
 import type { SetMeResponse } from "@/features/profile/types/profile"
 import z from "zod"
 
-export async function updateMe(
-  submitData: UpdateProfileInput & { email: string }
+export type LocalRegisterInput = UpdateProfileInput & {
+  email: string
+  avatarUrl: string | null
+}
+
+export async function localRegister(
+  submitData: LocalRegisterInput
 ): Promise<Profile> {
-  const { user } = await apiRequest<SetMeResponse>("/api/users/me", {
+  const { user } = await apiRequest<SetMeResponse>("/api/users/register", {
     method: "PUT",
     body: submitData,
   })
@@ -26,12 +31,12 @@ export async function updateMe(
   return result.data
 }
 
-export function useUpdateMeMutation() {
+export function useLocalRegisterMutation() {
   const { userId } = useAuth()
   const queryClient = useQueryClient()
 
   return useMutation({
-    mutationFn: updateMe,
+    mutationFn: localRegister,
     onSuccess: (profile) => {
       if (!userId) {
         throw new ApiError(401, "Missing session token")
