@@ -8,6 +8,7 @@ import {
   type UpdateProfileFormValues,
   type UpdateProfileInput,
 } from "@/features/profile/dtos/profile"
+import { useAvatarUpload } from "@/features/profile/hooks/use-avatar-upload"
 import { useDebouncedValue } from "@/hooks/use-debounced-value"
 import type { ProfileField } from "@/features/profile/types/profile"
 import { ApiError } from "@/lib/api-error"
@@ -45,6 +46,18 @@ export const useOnboarding = () => {
       displayName: initialDisplayName,
       username: "",
     },
+  })
+
+  const {
+    avatarUrl,
+    previewUrl,
+    status: avatarStatus,
+    fileError: avatarFileError,
+    selectFile: selectAvatarFile,
+    removeAvatar,
+  } = useAvatarUpload({
+    onError: (message) => setError("root.server", { message }),
+    onClearError: () => clearErrors("root"),
   })
 
   const clearFieldErrors = (field: ProfileField) => {
@@ -85,6 +98,7 @@ export const useOnboarding = () => {
 
   const onSubmit = async (input: UpdateProfileInput) => {
     if (
+      avatarStatus !== "idle" ||
       input.username !== normalizedUsername ||
       (usernameAvailability !== "available" && usernameAvailability !== "error")
     ) {
@@ -94,8 +108,9 @@ export const useOnboarding = () => {
     try {
       const email = user?.emailAddresses.at(0)?.toString()
       await updateMeMutation.mutateAsync({
-        email: email!,
         ...input,
+        email: email!,
+        avatarUrl,
       })
     } catch (error) {
       const message =
@@ -110,7 +125,12 @@ export const useOnboarding = () => {
     register,
     clearFieldErrors,
     initialDisplayName,
-    avatarUrl: user && user.hasImage ? user.imageUrl : null,
+    avatarUrl,
+    previewUrl,
+    avatarStatus,
+    avatarFileError,
+    selectAvatarFile,
+    removeAvatar,
     onSubmit,
     errors,
     handleSubmit,

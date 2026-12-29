@@ -11,8 +11,13 @@ import { ApiError } from "@/lib/api-error"
 import type { SetMeResponse } from "@/features/profile/types/profile"
 import z from "zod"
 
+export type LocalRegisterInput = UpdateProfileInput & {
+  email: string
+  avatarUrl: string | null
+}
+
 export async function localRegister(
-  submitData: UpdateProfileInput & { email: string }
+  submitData: LocalRegisterInput
 ): Promise<Profile> {
   const { user } = await apiRequest<SetMeResponse>("/api/users/register", {
     method: "PUT",

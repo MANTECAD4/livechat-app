@@ -17,6 +17,7 @@ export const OnboardingPage = () => {
     clearFieldErrors,
     initialDisplayName,
     avatarUrl,
+    avatarStatus,
     onSubmit,
     errors,
     handleSubmit,
@@ -36,6 +37,7 @@ export const OnboardingPage = () => {
     .join(" ")
   const isSaveDisabled =
     updateMeMutation.isPending ||
+    avatarStatus !== "idle" ||
     usernameAvailability === "checking" ||
     isUsernameTaken
 
