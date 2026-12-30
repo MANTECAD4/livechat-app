@@ -1,6 +1,6 @@
 # SPEC 09 — Rediseño de auth con layout landing y marca Ping-u
 
-> **Status:** Draft
+> **Status:** Approved
 > **Depends on:** SPEC 01, SPEC 02, SPEC 07
 > **Date:** 2026-12-30
 > **Objective:** Rediseñar `/auth/sign-in/*` y `/auth/sign-up/*` como una pantalla completa tipo landing de Ping-u (panel de marketing teal a la izquierda y tarjeta Clerk a la derecha) manteniendo los componentes prebuilt y todos los flujos de Clerk.
@@ -91,44 +91,44 @@ export const AuthCard: (
 
 Tokens nuevos en `src/index.css` (solo `:root`, sin override en `.dark`):
 
-| Token CSS                | Valor                                  | Uso                                                        |
-| ------------------------ | -------------------------------------- | ---------------------------------------------------------- |
-| `--auth-bg`              | `#087f78`                              | Fondo teal de la página y punto del logo sobre teal        |
-| `--auth-ink`             | `#0c1c22`                              | Titular oscuro, burbuja oscura, CTA superior, badge        |
-| `--auth-ink-hover`       | `#152b31`                              | Hover del CTA superior                                     |
-| `--auth-on-bg`           | `#ffffff`                              | Titular blanco, logo blanco, texto sobre teal, foco en teal |
-| `--auth-on-bg-soft`      | `rgba(255,255,255,0.86)`               | Subtítulo del panel                                        |
-| `--auth-on-bg-faint`     | `rgba(255,255,255,0.55)`               | Footer compacto                                            |
-| `--auth-dot`             | `rgba(255,255,255,0.07)`               | Patrón de puntos del fondo                                 |
-| `--auth-ring`            | `rgba(255,255,255,0.10)`               | Anillos concéntricos decorativos                           |
-| `--auth-bubble-bg`       | `rgba(255,255,255,0.16)`               | Burbuja de puntos                                         |
-| `--auth-bubble-dot`      | `rgba(255,255,255,0.75)`               | Puntos de la burbuja decorativa                            |
-| `--auth-card`            | `#ffffff`                              | Fondo de la tarjeta y de botones sociales                  |
-| `--auth-card-border`     | `#e9f0f0`                              | Borde de la tarjeta                                        |
-| `--auth-card-shadow`     | `0 30px 80px rgba(3,42,40,0.35)`       | Sombra de la tarjeta (`shadow-auth`)                       |
-| `--auth-foreground`      | `#172b31`                              | Texto principal de la tarjeta e inputs                     |
-| `--auth-muted`           | `#829397`                              | Subtítulo de Clerk, footer y enlaces secundarios           |
-| `--auth-label`           | `#304449`                              | Labels de campo                                            |
-| `--auth-field`           | `#f7fafa`                              | Fondo de inputs y tarjetas intermedios                     |
-| `--auth-field-border`    | `#dfe8e8`                              | Borde de inputs, sociales y separador                      |
-| `--auth-placeholder`     | `#a5b1b2`                              | Placeholder                                                |
-| `--auth-hint`            | `#829397`                              | Hints, texto del separador y botón de mostrar contraseña   |
-| `--auth-primary`         | `#087f78`                              | Marca en tarjeta, botón primario y enlaces                 |
-| `--auth-primary-hover`   | `#099188`                              | Hover de botón primario y enlaces                          |
-| `--auth-primary-shadow`  | `0 10px 22px rgba(8,127,120,0.22)`     | Sombra del botón primario (`shadow-auth-primary`)          |
-| `--auth-focus`           | `#087f78`                              | Borde y outline de foco dentro de la tarjeta               |
-| `--auth-focus-ring`      | `rgba(8,127,120,0.14)`                 | Anillo de foco de inputs                                    |
-| `--auth-pill-bg`         | `#e2f4f1`                              | Fondo de la píldora de vista actual                        |
-| `--auth-pill-text`       | `#087f78`                              | Texto de la píldora de vista actual                        |
+| Token CSS               | Valor                              | Uso                                                         |
+| ----------------------- | ---------------------------------- | ----------------------------------------------------------- |
+| `--auth-bg`             | `#087f78`                          | Fondo teal de la página y punto del logo sobre teal         |
+| `--auth-ink`            | `#0c1c22`                          | Titular oscuro, burbuja oscura, CTA superior, badge         |
+| `--auth-ink-hover`      | `#152b31`                          | Hover del CTA superior                                      |
+| `--auth-on-bg`          | `#ffffff`                          | Titular blanco, logo blanco, texto sobre teal, foco en teal |
+| `--auth-on-bg-soft`     | `rgba(255,255,255,0.86)`           | Subtítulo del panel                                         |
+| `--auth-on-bg-faint`    | `rgba(255,255,255,0.55)`           | Footer compacto                                             |
+| `--auth-dot`            | `rgba(255,255,255,0.07)`           | Patrón de puntos del fondo                                  |
+| `--auth-ring`           | `rgba(255,255,255,0.10)`           | Anillos concéntricos decorativos                            |
+| `--auth-bubble-bg`      | `rgba(255,255,255,0.16)`           | Burbuja de puntos                                           |
+| `--auth-bubble-dot`     | `rgba(255,255,255,0.75)`           | Puntos de la burbuja decorativa                             |
+| `--auth-card`           | `#ffffff`                          | Fondo de la tarjeta y de botones sociales                   |
+| `--auth-card-border`    | `#e9f0f0`                          | Borde de la tarjeta                                         |
+| `--auth-card-shadow`    | `0 30px 80px rgba(3,42,40,0.35)`   | Sombra de la tarjeta (`shadow-auth`)                        |
+| `--auth-foreground`     | `#172b31`                          | Texto principal de la tarjeta e inputs                      |
+| `--auth-muted`          | `#829397`                          | Subtítulo de Clerk, footer y enlaces secundarios            |
+| `--auth-label`          | `#304449`                          | Labels de campo                                             |
+| `--auth-field`          | `#f7fafa`                          | Fondo de inputs y tarjetas intermedios                      |
+| `--auth-field-border`   | `#dfe8e8`                          | Borde de inputs, sociales y separador                       |
+| `--auth-placeholder`    | `#a5b1b2`                          | Placeholder                                                 |
+| `--auth-hint`           | `#829397`                          | Hints, texto del separador y botón de mostrar contraseña    |
+| `--auth-primary`        | `#087f78`                          | Marca en tarjeta, botón primario y enlaces                  |
+| `--auth-primary-hover`  | `#099188`                          | Hover de botón primario y enlaces                           |
+| `--auth-primary-shadow` | `0 10px 22px rgba(8,127,120,0.22)` | Sombra del botón primario (`shadow-auth-primary`)           |
+| `--auth-focus`          | `#087f78`                          | Borde y outline de foco dentro de la tarjeta                |
+| `--auth-focus-ring`     | `rgba(8,127,120,0.14)`             | Anillo de foco de inputs                                    |
+| `--auth-pill-bg`        | `#e2f4f1`                          | Fondo de la píldora de vista actual                         |
+| `--auth-pill-text`      | `#087f78`                          | Texto de la píldora de vista actual                         |
 
 Mapeo en `@theme inline`: `--color-auth-<nombre>: var(--auth-<nombre>)` para cada token de color, `--shadow-auth: var(--auth-card-shadow)` y `--shadow-auth-primary: var(--auth-primary-shadow)`.
 
 Copy y destinos:
 
-| Ruta              | Componente Clerk | `mode`      | Píldora de tarjeta | CTA superior (destino)      | Título Clerk    | Subtítulo Clerk                                                |
-| ----------------- | ---------------- | ----------- | ------------------ | --------------------------- | --------------- | -------------------------------------------------------------- |
-| `/auth/sign-in/*` | `<SignIn />`     | `sign-in`   | `Sign in`          | `Create account` (`/auth/sign-up`) | `Welcome back.` | `Sign in to pick up where you left off.`                       |
-| `/auth/sign-up/*` | `<SignUp />`     | `sign-up`   | `Create account`   | `Sign in` (`/auth/sign-in`)        | `Make yourself at home.` | `Create your account to start conversations with your people.` |
+| Ruta              | Componente Clerk | `mode`    | Píldora de tarjeta | CTA superior (destino)             | Título Clerk             | Subtítulo Clerk                                                |
+| ----------------- | ---------------- | --------- | ------------------ | ---------------------------------- | ------------------------ | -------------------------------------------------------------- |
+| `/auth/sign-in/*` | `<SignIn />`     | `sign-in` | `Sign in`          | `Create account` (`/auth/sign-up`) | `Welcome back.`          | `Sign in to pick up where you left off.`                       |
+| `/auth/sign-up/*` | `<SignUp />`     | `sign-up` | `Create account`   | `Sign in` (`/auth/sign-in`)        | `Make yourself at home.` | `Create your account to start conversations with your people.` |
 
 Copy del panel de marketing (igual en ambas rutas):
 
@@ -203,16 +203,16 @@ Jerarquía visual dentro de la tarjeta, de arriba abajo:
 
 ## Risks
 
-| Risk                                                                                                                                     | Mitigation                                                                                                                                                                                                                          |
-| ---------------------------------------------------------------------------------------------------------------------------------------- | ----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| El tema `shadcn` de Clerk aplica variantes `dark:` cuando `<html>` tiene `.dark`, alterando colores dentro de la tarjeta blanca           | Todos los overrides de `clerkAuthAppearance` usan clases `auth-*` con `!` donde compita con el tema; se verifica con estilos calculados en Playwright con y sin `.dark` y hay un criterio de aceptación explícito de invariancia. |
-| Controles de 40/42px quedan por debajo de los 44/46px de SPEC 07 y de algunas recomendaciones táctiles                                     | Decisión explícita del usuario para replicar el mockup; se conservan ancho completo, foco visible 3px/offset 2px y textos legibles, y los enlaces/CTA mantienen padding suficiente.                                              |
-| `lastAuthenticationStrategyBadge` se posiciona distinto según la versión de Clerk y podría solaparse o desplazar el botón social          | Se estiliza con posicionamiento absoluto dentro del botón; si la versión instalada no lo permite, se deja como píldora oscura en línea sin romper el layout. Se verifica con Playwright en `/auth/sign-in` y `/auth/sign-up`.     |
-| Títulos de pasos intermedios más largos (p. ej. `Verify your email`) a 30px pueden ocupar varias líneas o desbordar a 375px             | Se revisan un paso intermedio a 375px y 1440px; el bloque de cabecera de Clerk mantiene `w-full` y el texto envuelve sin overflow.                                                                                                |
-| El copy del panel (titular blanco + tinta oscura sobre teal) o el footer tenue pueden tener contraste insuficiente                       | Se usan los valores del mockup y tokens dedicados; se revisa contraste en ambos anchos y se ajusta `--auth-on-bg-soft`/`--auth-on-bg-faint` si es necesario antes de cerrar.                                                     |
-| Clases Tailwind nuevas de `clerk-appearance.ts` no se generan si se escriben de forma dinámica                                                 | Todos los overrides se escriben como cadenas literales en `clerk-appearance.ts`; nada de plantillas ni concatenaciones.                                                                                                            |
-| El layout de dos columnas con titular grande provoca scroll horizontal o solapamiento con la tarjeta en anchos intermedios (1024–1280px) | El grid usa `minmax(0, 1fr) 430px`, el titular `clamp()` y la página `overflow-hidden`; se revisan 1024px, 1280px y 1440px en Playwright antes de cerrar.                                                                        |
-| Duplicación visual entre `AuthCard` y el shell de onboarding                                                                               | Es deliberada: auth usa tokens `auth-*` y onboarding `ob-*`; onboarding no se toca y un cambio de tokens `ob-*` no afecta a auth. Si el shell se repite en más pantallas, se extraerá en su propia spec.                         |
+| Risk                                                                                                                                     | Mitigation                                                                                                                                                                                                                        |
+| ---------------------------------------------------------------------------------------------------------------------------------------- | --------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| El tema `shadcn` de Clerk aplica variantes `dark:` cuando `<html>` tiene `.dark`, alterando colores dentro de la tarjeta blanca          | Todos los overrides de `clerkAuthAppearance` usan clases `auth-*` con `!` donde compita con el tema; se verifica con estilos calculados en Playwright con y sin `.dark` y hay un criterio de aceptación explícito de invariancia. |
+| Controles de 40/42px quedan por debajo de los 44/46px de SPEC 07 y de algunas recomendaciones táctiles                                   | Decisión explícita del usuario para replicar el mockup; se conservan ancho completo, foco visible 3px/offset 2px y textos legibles, y los enlaces/CTA mantienen padding suficiente.                                               |
+| `lastAuthenticationStrategyBadge` se posiciona distinto según la versión de Clerk y podría solaparse o desplazar el botón social         | Se estiliza con posicionamiento absoluto dentro del botón; si la versión instalada no lo permite, se deja como píldora oscura en línea sin romper el layout. Se verifica con Playwright en `/auth/sign-in` y `/auth/sign-up`.     |
+| Títulos de pasos intermedios más largos (p. ej. `Verify your email`) a 30px pueden ocupar varias líneas o desbordar a 375px              | Se revisan un paso intermedio a 375px y 1440px; el bloque de cabecera de Clerk mantiene `w-full` y el texto envuelve sin overflow.                                                                                                |
+| El copy del panel (titular blanco + tinta oscura sobre teal) o el footer tenue pueden tener contraste insuficiente                       | Se usan los valores del mockup y tokens dedicados; se revisa contraste en ambos anchos y se ajusta `--auth-on-bg-soft`/`--auth-on-bg-faint` si es necesario antes de cerrar.                                                      |
+| Clases Tailwind nuevas de `clerk-appearance.ts` no se generan si se escriben de forma dinámica                                           | Todos los overrides se escriben como cadenas literales en `clerk-appearance.ts`; nada de plantillas ni concatenaciones.                                                                                                           |
+| El layout de dos columnas con titular grande provoca scroll horizontal o solapamiento con la tarjeta en anchos intermedios (1024–1280px) | El grid usa `minmax(0, 1fr) 430px`, el titular `clamp()` y la página `overflow-hidden`; se revisan 1024px, 1280px y 1440px en Playwright antes de cerrar.                                                                         |
+| Duplicación visual entre `AuthCard` y el shell de onboarding                                                                             | Es deliberada: auth usa tokens `auth-*` y onboarding `ob-*`; onboarding no se toca y un cambio de tokens `ob-*` no afecta a auth. Si el shell se repite en más pantallas, se extraerá en su propia spec.                          |
 
 ## What is **not** in this spec
 
