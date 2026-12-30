@@ -5,7 +5,7 @@ import { clerkAuthAppearance } from "@/features/auth/utils/clerk-appearance"
 
 export const SignUpPage = () => {
   return (
-    <AuthCard>
+    <AuthCard mode="sign-up">
       <SignUp
         routing="path"
         path="/auth/sign-up"
