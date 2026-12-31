@@ -1,17 +1,20 @@
 import type { PropsWithChildren } from "react"
 
-export const AuthCard = ({ children }: PropsWithChildren) => {
+import type { AuthMode } from "@/features/auth/components/auth-shell"
+import { PingULogo } from "@/features/auth/components/ping-u-logo"
+
+type Props = PropsWithChildren<{ mode: AuthMode }>
+
+export const AuthCard = ({ mode, children }: Props) => {
   return (
-    <div className="flex min-h-screen items-center justify-center bg-ob-canvas p-7 max-[480px]:p-3.5">
-      <div className="w-full max-w-[440px] rounded-[22px] border border-ob-card-border bg-ob-card p-[30px] text-ob-foreground shadow-ob max-[480px]:px-[21px] max-[480px]:py-[25px]">
-        <div
-          aria-hidden="true"
-          className="mb-[19px] flex size-[42px] items-center justify-center rounded-[14px] bg-ob-primary text-[19px] font-bold text-white"
-        >
-          c
-        </div>
-        {children}
+    <div className="w-full max-w-[430px] rounded-[28px] border border-auth-card-border bg-auth-card p-8 text-auth-foreground shadow-auth max-[480px]:px-5 max-[480px]:py-6">
+      <div className="mb-6 flex items-center justify-between gap-4">
+        <PingULogo className="text-[17px] text-auth-ink [--dot:var(--auth-ink)] [&>svg]:text-auth-primary" />
+        <span className="rounded-full bg-auth-pill-bg px-3 py-1.5 text-[11px] font-semibold text-auth-pill-text">
+          {mode === "sign-in" ? "Sign in" : "Create account"}
+        </span>
       </div>
+      {children}
     </div>
   )
 }
