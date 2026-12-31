@@ -1,7 +1,7 @@
 import type { PropsWithChildren } from "react"
 
-import type { AuthMode } from "@/features/auth/components/auth-shell"
 import { PingULogo } from "@/features/auth/components/ping-u-logo"
+import type { AuthMode } from "@/features/auth/utils/auth-route"
 
 type Props = PropsWithChildren<{ mode: AuthMode }>
 

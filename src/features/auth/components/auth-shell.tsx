@@ -4,8 +4,9 @@ import { Link } from "react-router"
 
 import { AuthCard } from "@/features/auth/components/auth-card"
 import { PingULogo } from "@/features/auth/components/ping-u-logo"
+import type { AuthMode } from "@/features/auth/utils/auth-route"
 
-export type AuthMode = "sign-in" | "sign-up"
+export type { AuthMode }
 
 type Props = PropsWithChildren<{ mode: AuthMode }>
 
