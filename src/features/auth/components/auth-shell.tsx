@@ -34,7 +34,7 @@ export const AuthShell = ({ mode, children }: Props) => {
         <PingULogo className="text-[22px] text-auth-on-bg [--dot:var(--auth-bg)]" />
         <Link
           to={alternate.to}
-          className="inline-flex h-10 items-center gap-2 rounded-full bg-auth-ink px-5 text-[13px] font-semibold text-white transition-colors outline-none hover:bg-auth-ink-hover focus-visible:outline-3 focus-visible:outline-offset-2 focus-visible:outline-solid focus-visible:outline-auth-on-bg"
+          className="inline-flex h-10 items-center gap-2 rounded-full bg-auth-ink px-5 text-[13px] font-semibold text-white transition-colors outline-none hover:bg-auth-ink-hover focus-visible:outline-3 focus-visible:outline-offset-2 focus-visible:outline-auth-on-bg focus-visible:outline-solid"
         >
           {alternate.label}
           <ArrowRight aria-hidden="true" className="size-4" />
@@ -57,16 +57,25 @@ export const AuthShell = ({ mode, children }: Props) => {
             aria-hidden="true"
             className="mt-12 flex flex-wrap items-center gap-3"
           >
-            <span className="-rotate-3 rounded-[14px] bg-auth-card px-4 py-2.5 text-[13px] font-semibold text-auth-ink shadow-sm">
+            <span className="-rotate-3 rounded-xl rounded-bl-xs bg-auth-card px-4 py-2.5 text-[13px] font-semibold text-auth-ink shadow-sm">
               Did the package arrive?
             </span>
-            <span className="rotate-2 rounded-[14px] bg-auth-ink px-4 py-2.5 text-[13px] font-semibold text-white">
+            <span className="rotate-2 rounded-xl rounded-br-xs bg-auth-ink px-4 py-2.5 text-[13px] font-semibold text-white">
               Just now. Ping.
             </span>
-            <span className="flex items-center gap-1 rounded-full bg-auth-bubble-bg px-3.5 py-3">
-              <span className="size-1.5 rounded-full bg-auth-bubble-dot" />
-              <span className="size-1.5 rounded-full bg-auth-bubble-dot" />
-              <span className="size-1.5 rounded-full bg-auth-bubble-dot" />
+            <span className="dots-container flex items-center gap-1 rounded-full bg-auth-bubble-bg px-3.5 py-3">
+              <span
+                className="bouncer-dot size-1.5 rounded-full bg-auth-bubble-dot"
+                style={{}}
+              />
+              <span
+                className="bouncer-dot size-1.5 rounded-full bg-auth-bubble-dot"
+                style={{ animationDelay: "200ms" }}
+              />
+              <span
+                className="bouncer-dot size-1.5 rounded-full bg-auth-bubble-dot"
+                style={{ animationDelay: "400ms" }}
+              />
             </span>
           </div>
         </section>

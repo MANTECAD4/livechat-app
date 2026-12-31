@@ -57,9 +57,9 @@ export const clerkAuthAppearance: Appearance = {
       "relative h-10 w-full rounded-[12px] border border-auth-field-border bg-auth-card text-[13px] font-semibold text-auth-foreground shadow-none transition-colors hover:border-auth-focus focus-visible:border-auth-focus focus-visible:ring-0 focus-visible:outline-[3px] focus-visible:outline-offset-2 focus-visible:outline-auth-focus focus-visible:outline-solid",
     socialButtonsBlockButtonText:
       "text-[13px] font-semibold text-auth-foreground",
-    dividerRow: "bg-transparent",
-    dividerLine: "bg-auth-field-border",
-    dividerText: "text-[10px] text-auth-hint",
+    dividerRow: "bg-transparent ",
+    dividerLine: "bg-auth-field-border ",
+    dividerText: "text-[10px] text-auth-hint ",
     footer: "mt-[18px] border-0 bg-transparent p-0 shadow-none",
     footerAction: "bg-transparent p-0 text-[11px]",
     footerActionText: "text-[11px] text-auth-muted",
