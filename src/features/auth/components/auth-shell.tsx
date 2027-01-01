@@ -35,7 +35,7 @@ export const AuthShell = ({ mode, children }: Props) => {
         <PingULogo className="text-[22px] text-auth-on-bg [--dot:var(--auth-bg)]" />
         <Link
           to={alternate.to}
-          className="inline-flex h-10 items-center gap-2 rounded-full bg-auth-ink px-5 text-[13px] font-semibold text-white transition-colors outline-none hover:bg-auth-ink-hover focus-visible:outline-3 focus-visible:outline-offset-2 focus-visible:outline-auth-on-bg focus-visible:outline-solid"
+          className="auth-switch inline-flex h-10 items-center gap-2 rounded-full bg-auth-ink px-5 text-[13px] font-semibold text-white transition-colors outline-none hover:bg-auth-ink-hover focus-visible:outline-3 focus-visible:outline-offset-2 focus-visible:outline-auth-on-bg focus-visible:outline-solid"
         >
           {alternate.label}
           <ArrowRight aria-hidden="true" className="size-4" />
