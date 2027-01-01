@@ -1,15 +1,21 @@
 import type { PropsWithChildren } from "react"
 import { ArrowRight } from "lucide-react"
-import { Link } from "react-router"
+import { Link, useLocation } from "react-router"
 
 import { AuthCard } from "@/features/auth/components/auth-card"
 import { PingULogo } from "@/features/auth/components/ping-u-logo"
+import {
+  prepareAuthTransition,
+  supportsViewTransitions,
+  type AuthMode,
+} from "@/features/auth/utils/auth-route"
 
-export type AuthMode = "sign-in" | "sign-up"
+export type { AuthMode }
 
 type Props = PropsWithChildren<{ mode: AuthMode }>
 
 export const AuthShell = ({ mode, children }: Props) => {
+  const location = useLocation()
   const alternate =
     mode === "sign-in"
       ? { label: "Create account", to: "/auth/sign-up" }
@@ -33,8 +39,14 @@ export const AuthShell = ({ mode, children }: Props) => {
       <header className="relative z-10 hidden items-center justify-between py-8 lg:flex">
         <PingULogo className="text-[22px] text-auth-on-bg [--dot:var(--auth-bg)]" />
         <Link
-          to={alternate.to}
-          className="inline-flex h-10 items-center gap-2 rounded-full bg-auth-ink px-5 text-[13px] font-semibold text-white transition-colors outline-none hover:bg-auth-ink-hover focus-visible:outline-3 focus-visible:outline-offset-2 focus-visible:outline-auth-on-bg focus-visible:outline-solid"
+          to={{
+            pathname: alternate.to,
+            search: location.search,
+            hash: location.hash,
+          }}
+          viewTransition={supportsViewTransitions()}
+          onClick={() => prepareAuthTransition(location.pathname, alternate.to)}
+          className="auth-switch inline-flex h-10 items-center gap-2 rounded-full bg-auth-ink px-5 text-[13px] font-semibold text-white transition-colors outline-none hover:bg-auth-ink-hover focus-visible:outline-3 focus-visible:outline-offset-2 focus-visible:outline-auth-on-bg focus-visible:outline-solid"
         >
           {alternate.label}
           <ArrowRight aria-hidden="true" className="size-4" />
