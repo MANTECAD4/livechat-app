@@ -3,7 +3,7 @@
 > **Status:** Approved
 > **Depends on:** SPEC 03, SPEC 04, SPEC 05, SPEC 08, SPEC 09
 > **Date:** 2027-01-01
-> **Objective:** Sustituir el placeholder de `/` por un home autenticado fiel a `references/home-light.html` con rail, sidebar, el canal general en la lista de conversaciones y un empty state en el espacio de conversación.
+> **Objective:** Sustituir el placeholder de `/` por un home autenticado a pantalla completa fiel a `references/home-light.html` con rail, sidebar, el canal general en la lista de conversaciones y un empty state en el espacio de conversación.
 
 ## Por qué existe este spec
 
@@ -60,8 +60,7 @@
 - Reescribir `src/features/auth/components/home-page.tsx` como nueva página del home en `src/features/chat/components/home-page.tsx` exportando `HomePage`:
   - Lee el perfil con `useMeQuery()`; si el perfil no está disponible todavía, devuelve `null` (el acceso ya está garantizado por `RequireProfile`).
   - Estado local `showChat` (booleano, inicial `false`) solo para la vista móvil: `onOpenGeneral` lo pone a `true` y `onBack` a `false`.
-  - Página `min-h-screen bg-home-canvas flex items-center justify-center p-7` (sin padding por debajo de 850px).
-  - Shell `w-full max-w-[1200px] h-[min(780px,calc(100vh-56px))] min-h-[580px] bg-home-paper border border-home-shell-border rounded-[22px] shadow-home flex overflow-hidden`; por debajo de 850px: `h-dvh min-h-[500px] rounded-none border-0`; por debajo de 650px: `relative`.
+  - Layout full viewport sin marco: página `flex h-dvh w-full overflow-hidden bg-home-paper`; rail + sidebar + main de borde a borde, sin padding de página, `max-w`, borde exterior, radio ni sombra.
   - Compone `AppRail`, `ConversationSidebar` y `ConversationEmpty`. Por debajo de 650px oculta el sidebar y muestra `ConversationEmpty` cuando `showChat` es `true`; en caso contrario muestra el sidebar y oculta `ConversationEmpty`.
   - Sin `useUser`, sin email, sin botones de prueba y sin código WebSocket.
 - Eliminar `src/features/auth/components/home-page.tsx` y actualizar solo el import de `HomePage` en `src/app/router.tsx` a `@/features/chat/components/home-page`; la ruta `/` y los guards no cambian.
@@ -136,8 +135,8 @@ Copy del home:
 4. **Menú de cuenta.** Crear `src/features/chat/components/account-menu.tsx` con el trigger de avatar, nombre, `@username` y la acción `Sign out` conectada a `useSignOut()`. Manual: al montarlo temporalmente o desde el paso 7, el menú abre, muestra el perfil y `Sign out` cierra sesión y limpia la caché de React Query.
 5. **Rail.** Crear `src/features/chat/components/app-rail.tsx` con la marca `Ping-u`, `Chats` activo, `Contacts`, `Settings`, sin `Files`, y `AccountMenu` abajo. Manual: `npm run build` y `npm run lint` pasan.
 6. **Sidebar y panel vacío.** Crear `src/features/chat/components/conversation-sidebar.tsx` (cabecera con `Messages`, compose inerte, `AccountMenu` móvil, buscador inerte, filtros `All`/`People`/`Groups` inertes y fila `General` seleccionada) y `src/features/chat/components/conversation-empty.tsx` (cabecera `General` + `All members`, acciones inertes, botón de volver y empty state). Manual: `npm run build` y `npm run lint` pasan.
-7. **Página y routing.** Crear `src/features/chat/components/home-page.tsx` con el shell, el estado `showChat` y la composición de rail, sidebar y panel; eliminar `src/features/auth/components/home-page.tsx` y actualizar el import en `src/app/router.tsx`. Manual: `npm run build` y `npm run lint` pasan; con perfil existente `/` muestra el home nuevo, `Sign out` funciona y no queda código WebSocket.
-8. **Ajuste fino con Playwright.** Revisar a 1440×900, 1024×768, 768×900 y 375×700 en light y con `.dark` en `<html>`: alturas del shell, scroll del sidebar, alternancia lista ↔ conversación en móvil, menú de cuenta sin recortes, foco visible y ausencia de scroll horizontal; corregir hasta cumplir los criterios de aceptación. Manual: `npm run build` y `npm run lint`.
+7. **Página y routing.** Crear `src/features/chat/components/home-page.tsx` con el layout full viewport, el estado `showChat` y la composición de rail, sidebar y panel; eliminar `src/features/auth/components/home-page.tsx` y actualizar el import en `src/app/router.tsx`. Manual: `npm run build` y `npm run lint` pasan; con perfil existente `/` muestra el home nuevo, `Sign out` funciona y no queda código WebSocket.
+8. **Ajuste fino con Playwright.** Revisar a 1440×900, 1024×768, 768×900 y 375×700 en light y con `.dark` en `<html>`: alturas del layout, scroll del sidebar, alternancia lista ↔ conversación en móvil, menú de cuenta sin recortes, foco visible y ausencia de scroll horizontal; corregir hasta cumplir los criterios de aceptación. Manual: `npm run build` y `npm run lint`.
 
 ## Acceptance criteria
 
@@ -157,8 +156,8 @@ Copy del home:
 - [ ] El empty state del área de mensajes está centrado y contiene el icono `MessageCircle`, el título `No messages yet` y el subtítulo `Be the first to start the conversation in General.`.
 - [ ] El menú del avatar del rail muestra `displayName`, `@username` y `Sign out`; pulsar `Sign out` cierra la sesión, limpia la caché de React Query y redirige según `useSignOut`.
 - [ ] Por debajo de 650px el sidebar muestra un trigger de avatar con el mismo menú de cuenta, y `Sign out` sigue siendo accesible desde móvil.
-- [ ] A 1440px con perfil existente, la página tiene padding 28px, el shell ocupa como máximo 1200px de ancho y `min(780px, calc(100vh - 56px))` de alto, con radio 22px, borde `--home-shell-border` y sombra `--home-shadow`.
-- [ ] A 768px el shell ocupa todo el viewport con `min-h-[500px]`, sin radio ni borde exterior, y no hay scroll horizontal ni vertical de página.
+- [ ] A 1440px con perfil existente, el home ocupa todo el viewport (`100dvh` de alto y 100% de ancho), sin padding de página, sin `max-width`, sin radio ni borde exterior y sin sombra; rail, sidebar y panel van de borde a borde.
+- [ ] A 768px el home ocupa todo el viewport sin scroll horizontal ni vertical de página.
 - [ ] A 375px la vista inicial muestra solo el sidebar a ancho completo; pulsar `General` muestra solo el panel de conversación con el botón de volver; pulsar volver regresa a la lista; no aparece scroll horizontal en ningún estado.
 - [ ] El botón `Back to conversations` solo es visible por debajo de 650px; la acción `Search in conversation` se oculta por debajo de 650px.
 - [ ] Todos los controles interactivos reales (fila `General`, `Back to conversations`, triggers de `AccountMenu`, `Sign out`) tienen foco visible con outline de 3px y offset 2px; los controles inertes no reciben foco ni disparan acciones.
@@ -170,7 +169,7 @@ Copy del home:
 
 ## Decisions
 
-- **Sí:** maquetación fiel a `references/home-light.html` con selección mínima: canal general seleccionado por defecto, clic en `General` abre la conversación en móvil y `Back to conversations` vuelve a la lista. No hay más estado que `showChat`.
+- **Sí:** maquetación fiel a `references/home-light.html` adaptada a pantalla completa (full viewport sin marco ni contenedor centrado), con selección mínima: canal general seleccionado por defecto, clic en `General` abre la conversación en móvil y `Back to conversations` vuelve a la lista. No hay más estado que `showChat`.
 - **Sí:** el espacio de conversación muestra cabecera `General` + `All members` y empty state centrado con icono, título y subtítulo; sin composer, porque aún no se pueden enviar mensajes.
 - **Sí:** controles sin función (`New message`, buscador, filtros, botones del rail, acciones de cabecera) visibles como en el mockup pero `disabled` e inertes. Mantiene la fidelidad visual sin botones que no hacen nada al pulsarlos.
 - **Sí:** filtros `All`, `People` y `Groups`; se sustituye `Unread` por `People` y se eliminan los contadores inventados (`Unread 3`) y los tiempos/previews falsos de la fila.
@@ -191,7 +190,7 @@ Copy del home:
 
 | Risk                                                                                    | Mitigation                                                                                                                                                                                                                                                               |
 | --------------------------------------------------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ |
-| El shell de altura fija con `min-h-[580px]`/`min-h-[500px]` desborda en viewports bajos | El chat list y el área de mensajes usan `flex-1 min-h-0` con `overflow-auto`; se verifica a 375×700, 768×900 y 1440×900 en Playwright y se ajusta el `min-h` si aparece scroll de página.                                                                                |
+| El layout de altura fija `h-dvh` desborda en viewports bajos | El chat list y el área de mensajes usan `flex-1 min-h-0` con `overflow-auto`; se verifica a 375×700, 768×900 y 1440×900 en Playwright y se evita scroll de página.                                                                                |
 | El menú de cuenta se recorta por el `overflow-hidden` del shell                         | Base UI posiciona el contenido en un portal; si se monta dentro del flujo, se usa el portal por defecto del componente y se comprueba en Playwright con el rail y el trigger móvil.                                                                                      |
 | Hay dos `AccountMenu` montados (rail y sidebar móvil) y podrían duplicar focos o menús  | Cada trigger vive dentro de un contenedor que se oculta con `display:none` en el breakpoint contrario (`hidden max-[650px]:block` / `max-[650px]:hidden`); un ancestro con `display:none` saca el trigger del orden de tabulación. Se verifica con Playwright y teclado. |
 | El tema `.dark` de shadcn aplica `border-border` global y cambia bordes del home        | Todos los bordes del home declaran color explícito (`border-home-line`, `border-home-shell-border`) y los colores salen solo de tokens `--home-*`; se verifican estilos calculados con y sin `.dark`.                                                                    |
