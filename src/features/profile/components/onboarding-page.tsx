@@ -4,7 +4,7 @@ import { Button } from "@/components/ui/button"
 import { Input } from "@/components/ui/input"
 import { Label } from "@/components/ui/label"
 import { useOnboarding } from "@/features/profile/hooks/use-onboarding"
-import { getInitials } from "@/features/profile/utils/profile-form"
+import { getInitials } from "@/lib/get-initials"
 
 const inputClassName =
   "h-11 rounded-[11px] border-ob-field-border bg-ob-field px-[13px] text-[13px] text-ob-foreground placeholder:text-ob-placeholder focus-visible:border-ob-focus focus-visible:ring-ob-focus-ring md:text-[13px] dark:bg-ob-field"
