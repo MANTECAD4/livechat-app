@@ -85,6 +85,23 @@
   --color-auth-pill-text: var(--auth-pill-text);
   --shadow-auth: var(--auth-card-shadow);
   --shadow-auth-primary: var(--auth-primary-shadow);
+  --color-home-canvas: var(--home-canvas);
+  --color-home-paper: var(--home-paper);
+  --color-home-ink: var(--home-ink);
+  --color-home-muted: var(--home-muted);
+  --color-home-line: var(--home-line);
+  --color-home-soft: var(--home-soft);
+  --color-home-teal: var(--home-teal);
+  --color-home-teal-light: var(--home-teal-light);
+  --shadow-home: var(--home-shadow);
+  --color-home-shell-border: var(--home-shell-border);
+  --color-home-rail: var(--home-rail);
+  --color-home-row-hover: var(--home-row-hover);
+  --color-home-row-selected: var(--home-row-selected);
+  --color-home-action: var(--home-action);
+  --color-home-filter: var(--home-filter);
+  --color-home-presence: var(--home-presence);
+  --color-home-avatar: var(--home-avatar);
   --radius-sm: calc(var(--radius) * 0.6);
   --radius-md: calc(var(--radius) * 0.8);
   --radius-lg: var(--radius);
@@ -171,6 +188,23 @@
   --auth-focus-ring: rgba(8, 127, 120, 0.14);
   --auth-pill-bg: #e2f4f1;
   --auth-pill-text: #087f78;
+  --home-canvas: #f4f8f7;
+  --home-paper: #ffffff;
+  --home-ink: #172b31;
+  --home-muted: #829397;
+  --home-line: #e8efef;
+  --home-soft: #f5f8f8;
+  --home-teal: #087f78;
+  --home-teal-light: #e2f4f1;
+  --home-shadow: 0 24px 70px rgba(29, 61, 64, 0.12);
+  --home-shell-border: #e6eeee;
+  --home-rail: #f8fbfa;
+  --home-row-hover: #f7fafa;
+  --home-row-selected: #edf7f6;
+  --home-action: #708286;
+  --home-filter: #75868a;
+  --home-presence: #3eb98b;
+  --home-avatar: #d28c71;
 }
 
 .dark {
