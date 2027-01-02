@@ -1,5 +1,6 @@
 import { MessageCircle, Settings, Users } from "lucide-react"
 
+import { PingULogo } from "@/features/auth/components/ping-u-logo"
 import { AccountMenu } from "@/features/chat/components/account-menu"
 import type { Profile } from "@/features/profile/dtos/profile"
 
@@ -19,9 +20,9 @@ export function AppRail({ profile }: Props) {
       <div
         role="img"
         aria-label="Ping-u"
-        className="mb-5 grid size-[38px] shrink-0 place-items-center rounded-[13px] bg-home-teal text-[17px] leading-none font-extrabold text-white"
+        className="mb-5 grid size-[38px] shrink-0 place-items-center rounded-[13px]"
       >
-        P
+        <PingULogo className="[--dot:var(--home-teal)] [&>span]:hidden [&>svg]:size-7 [&>svg]:text-home-teal" />
       </div>
       <button
         type="button"

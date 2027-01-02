@@ -1,5 +1,6 @@
 import { useState } from "react"
 
+import { AppEmpty } from "@/features/chat/components/app-empty"
 import { AppRail } from "@/features/chat/components/app-rail"
 import { ConversationEmpty } from "@/features/chat/components/conversation-empty"
 import { ConversationSidebar } from "@/features/chat/components/conversation-sidebar"
@@ -21,10 +22,15 @@ export function HomePage() {
         <ConversationSidebar
           profile={profile}
           onOpenGeneral={() => setShowChat(true)}
+          generalSelected={showChat}
         />
       </div>
       <div className={cn("contents", !showChat && "max-[650px]:hidden")}>
-        <ConversationEmpty onBack={() => setShowChat(false)} />
+        {showChat ? (
+          <ConversationEmpty onBack={() => setShowChat(false)} />
+        ) : (
+          <AppEmpty />
+        )}
       </div>
     </div>
   )

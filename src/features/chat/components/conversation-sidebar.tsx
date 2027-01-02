@@ -2,10 +2,12 @@ import { Hash, Plus, Search } from "lucide-react"
 
 import { AccountMenu } from "@/features/chat/components/account-menu"
 import type { Profile } from "@/features/profile/dtos/profile"
+import { cn } from "@/lib/utils"
 
 type ConversationSidebarProps = {
   profile: Profile
   onOpenGeneral: () => void
+  generalSelected: boolean
 }
 
 const filterClassName =
@@ -14,6 +16,7 @@ const filterClassName =
 export function ConversationSidebar({
   profile,
   onOpenGeneral,
+  generalSelected,
 }: ConversationSidebarProps) {
   return (
     <aside className="flex min-h-0 w-[320px] shrink-0 flex-col border-r border-home-line bg-home-paper max-[850px]:w-[285px] max-[650px]:w-full max-[650px]:border-r-0">
@@ -74,7 +77,11 @@ export function ConversationSidebar({
         <button
           type="button"
           onClick={onOpenGeneral}
-          className="flex w-full items-center gap-3 rounded-[13px] bg-home-row-selected px-3 py-[13px] text-left transition-colors hover:bg-home-row-hover focus-visible:outline-[3px] focus-visible:outline-offset-2 focus-visible:outline-home-teal focus-visible:outline-solid"
+          aria-pressed={generalSelected}
+          className={cn(
+            "flex w-full items-center gap-3 rounded-[13px] px-3 py-[13px] text-left transition-colors hover:bg-home-row-hover focus-visible:outline-[3px] focus-visible:outline-offset-2 focus-visible:outline-home-teal focus-visible:outline-solid",
+            generalSelected && "bg-home-row-selected"
+          )}
         >
           <span className="grid size-9 shrink-0 place-items-center rounded-full bg-home-teal-light text-home-teal">
             <Hash aria-hidden="true" className="size-[19px]" />
